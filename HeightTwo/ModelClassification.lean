@@ -22,7 +22,7 @@ lemma mass_of_sym {m : ℕ} [NeZero m] (U : ZMod m → ℝ) (b : ZMod m)
   rw [sum_add_distrib, h1] at h2
   linarith
 
-/-- **Proposition 7.4 (classification), model form.** A profile `U : ZMod m → [0,2]`
+/-- **Proposition 7.5 (classification), model form.** A profile `U : ZMod m → [0,2]`
 with the reflection symmetry `U r + U (b - r) = 2` and vanishing strict measure of
 its model sets is the profile of `[1, n-1]` or of `2 [1, n-1]`. -/
 theorem model_classification {m : ℕ} [NeZero m] (U : ZMod m → ℝ) (b : ZMod m) (hb : IsUnit b)

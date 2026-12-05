@@ -4,7 +4,8 @@ import Mathlib
 # Lonely runners with speeds slightly above twice their number
 
 Definitions and the statements of the main results of the paper
-`papers/height-two/height_two.tex`.
+*The lonely runner conjecture for speeds slightly above twice the number of
+runners*.
 
 Convention (as in the paper): `n` is the number of runners including a
 stationary observer, so a speed set `V` has `n - 1` elements and the

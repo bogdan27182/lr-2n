@@ -4,7 +4,7 @@ import HeightTwo.Extraction
 # Exponential sums: the geometric-progression bound
 
 `e(x) = exp(2πix)`, and `|Σ_{h<N} e((a+h)θ)| ≤ 1/(2‖θ‖)`, used in Lemmas 5.1 and 5.2
-of the paper (step 2 of the roadmap in the README).
+of the paper.
 -/
 
 namespace HeightTwo

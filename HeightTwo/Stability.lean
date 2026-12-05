@@ -4,11 +4,9 @@ import HeightTwo.Rows
 # Stability (Theorem 1.2) and the main theorem from the profile extraction
 
 The analytic part of the paper (Sections 3-6: free denominators, weak limits,
-the reflection identity and monotone profiles) is packaged in the single
-statement `ProfileExtraction`. Logically it is equivalent to Theorem 1.2 for
-sets in `[1, 2n]` (the converse is trivial: a set near a template follows the
-template's own profile), so its role is to fix the exact interface with
-Sections 3-6; Section 7 and the padding of high speeds are not assumed. Everything downstream of it is proved here:
+the reflection identity and monotone profiles) enters through the statement
+`ProfileExtraction`. It follows from `cellIdentification`, proved in
+`HeightTwo.Identification`, by `extraction_of_cells`. This file derives from it
 `ModelZero` via the rows lemma, the classification of Section 7, the
 identification of the two profiles with the templates, Theorem 1.2, and, with
 Theorem 1.3, the main theorem.

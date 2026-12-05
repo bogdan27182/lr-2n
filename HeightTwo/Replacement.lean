@@ -3,8 +3,8 @@ import HeightTwo.Basic
 /-!
 # The replacement theorem (Theorem 1.3, Section 8 of the paper)
 
-Blueprint. Each lemma below corresponds to a step of the proof in Section 8
-of `height_two.tex`. The matching is reformulated without a choice
+Each lemma below corresponds to a step of the proof in Section 8 of the
+paper. The matching is reformulated without a choice
 function: an extra is *offered* to at most one hole, `S` is the set of holes
 that receive no offer and `E0` the set of extras that make no offer. Then
 `|E0| ≤ |S|`, and a blocking extra either lies in `E0` or is offered to a
@@ -80,11 +80,7 @@ lemma offer_some {g n : ℕ} {V : Finset ℕ} {v h : ℕ} (H : offer g n V v = s
     refine ⟨hg, Or.inr ⟨h2a, h2b, ?_⟩, h2d⟩
     omega
 
-/-! ## Arithmetic leaves -/
-
-
-
-/-! ## Combinatorial leaves -/
+/-! ## Counting holes and extras -/
 
 lemma card_holes_eq_card_extras {g n : ℕ} (hg : g = 1 ∨ g = 2) {V : Finset ℕ}
     (hV : V.card = n - 1) : (holes g n V).card = (extras g n V).card := by
@@ -130,7 +126,7 @@ lemma card_extras_le_unoffered {g n : ℕ} {V : Finset ℕ} :
     (unoffered g n V).card ≤ (holes g n V).card :=
   card_filter_le _ _
 
-/-! ## Grid leaves -/
+/-! ## Lonely times, holes close to `n`, and children of a hole -/
 
 /-- If no hole is unoffered, `1/(gn)` is a lonely time. -/
 lemma lonely_of_unoffered_empty {g n : ℕ} (hg : g = 1 ∨ g = 2) (hn : 3 ≤ n)

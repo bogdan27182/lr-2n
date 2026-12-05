@@ -242,7 +242,7 @@ theorem profile_classification {m : ℕ} [NeZero m] (U : ZMod m → ℝ) (b : ZM
 noncomputable def model (m : ℕ) (U : ZMod m → ℝ) (n : ℕ) : Finset ℕ :=
   (Icc 1 (2 * n)).filter (fun v => (v : ℝ) < U (v : ZMod m) * n)
 
-/-- Vanishing strict measure of the models along a subsequence (formula (6.3) of
+/-- Vanishing strict measure of the models along a subsequence (formula (6.2) of
 the paper): the strict measure of the model set is arbitrarily small for
 arbitrarily large `n`. This is the `liminf` form, which is all a subsequence gives. -/
 def ModelZero (m : ℕ) (U : ZMod m → ℝ) : Prop :=

@@ -1,7 +1,9 @@
 import HeightTwo.ModelClassification
 
 /-!
-# Lemma 2.2 (rows): adding a speed costs at most `4/n` of strict measure
+# Lemma 2.1 (rows): adding a speed costs at most `4/n` of strict measure
+
+The paper proves the sharper constant `2/n`; the weaker bound suffices here.
 -/
 
 namespace HeightTwo
@@ -60,7 +62,7 @@ lemma bad_measure {n v : ℕ} (hn : 0 < n) (hv : 0 < v) :
         have : (1 : ℝ) ≤ v := by exact_mod_cast hv
         linarith
 
-/-- **Lemma 2.2 (rows).** `D_n(M) ≤ D_n(V) + 4 |V \ M| / n`. -/
+/-- **Lemma 2.1 (rows).** `D_n(M) ≤ D_n(V) + 4 |V \ M| / n`. -/
 lemma strictMeasure_le_rows {n : ℕ} (hn : 0 < n) {V M : Finset ℕ} (hV : ∀ v ∈ V, 0 < v) :
     strictMeasure n M ≤ strictMeasure n V + 4 * (V \ M).card / n := by
   set S : Finset ℕ → Set ℝ := fun W =>

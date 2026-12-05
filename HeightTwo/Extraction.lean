@@ -266,9 +266,9 @@ theorem sdiff_model_of_cells {m : ℕ} [NeZero m] (U : ZMod m → ℝ) (hU : ∀
 
 /-- **The analytic input in cell form.** Along a subsequence, the cell densities modulo
 some `m` converge to those of a cutoff profile `U` with `0 ≤ U ≤ 2` and the reflection
-symmetry `U r + U (b - r) = 2` for a unit `b`. `cell_limits` already supplies a
-subsequence along which all cell densities converge; what remains analytic is the
-identification of the limit (Sections 3-6 of the paper). -/
+symmetry `U r + U (b - r) = 2` for a unit `b`. `cell_limits` supplies a
+subsequence along which all cell densities converge; the identification of the
+limit corresponds to Sections 3-6 of the paper. -/
 def ProfileCellExtraction : Prop :=
   ∀ (ns : ℕ → ℕ) (Vs : ℕ → Finset ℕ), Tendsto ns atTop atTop →
     (∀ j, (Vs j).card = ns j - 1) → (∀ j, ∀ v ∈ Vs j, 0 < v ∧ v ≤ 2 * ns j) →

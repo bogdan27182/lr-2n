@@ -18,7 +18,7 @@ is distance to the nearest integer. The constants ε and n₀ are existential.
 
 From this directory, the following commands fetch the prebuilt Mathlib cache,
 build the package and report the transitive axioms of 59 declarations, including
-all four theorems above. The audit on 1 December 2026 returned only `propext`,
+all four theorems above. The audit reports only `propext`,
 `Classical.choice`, and `Quot.sound`.
 
 ```sh
@@ -43,9 +43,9 @@ lake env lean Audit.lean
 | `HeightTwo/Classification.lean` | Section 7: `profile_classification` (the combinatorics of the classification, from the three grid-point conclusions), model sets, `model_U0` (first grid lemma) |
 | `HeightTwo/PairCount.lean` | `pair_count`: `≫ n²` coprime pairs `(q, h)` in a box with `q ≡ b`, `h ≡ c (mod m)` |
 | `HeightTwo/StepLemma.lean` | Section 7, second grid lemma `model_step` (`U r ≥ 1` or `U (r+b) = 2`) |
-| `HeightTwo/DoubleLemma.lean` | Section 7, third grid lemma `model_double` (Lemma 7.3, doubling) |
-| `HeightTwo/ModelClassification.lean` | `model_classification`: Proposition 7.4 from `ModelZero`, symmetry and bounds |
-| `HeightTwo/Rows.lean` | Lemma 2.2 (rows): `D_n(M) ≤ D_n(V) + 4 |V \ M| / n` |
+| `HeightTwo/DoubleLemma.lean` | Section 7, third grid lemma `model_double` (Lemma 7.4, doubling) |
+| `HeightTwo/ModelClassification.lean` | `model_classification`: Proposition 7.5 from `ModelZero`, symmetry and bounds |
+| `HeightTwo/Rows.lean` | Lemma 2.1 (rows), with the constant `4` in place of the paper's `2`: `D_n(M) ≤ D_n(V) + 4 |V \ M| / n` |
 | `HeightTwo/Stability.lean` | `ProfileExtraction` (the analytic input), `stability_of_extraction` (Theorem 1.2), `main_of_extraction` (Theorem 1.1) |
 | `HeightTwo/ExpSum.lean` | `e(x)`, Jordan's inequality `|sin πθ| ≥ 2‖θ‖`, geometric sums `|Σ_{h<N} e((a+h)θ)| ≤ 1/(2‖θ‖)`, orthogonality `∫₀¹ e(kθ) = [k=0]`, the convolution identity `∫ â b̂ ĉ(-·) = Σ_{h+g=q} a(h) b(g) c(q)`, Parseval, and `pair_sum_perturb` (replacing `a` by `a'` changes a pair sum by `≤ sup|â - â'| (Σ|b|² + Σ|c|²)/2`, the replacement step of Lemma 5.3) |
 | `HeightTwo/Extraction.lean` | diagonal extraction, cell densities (`cellDensity`), `cell_limits_all`, additivity and domination of cell limits, `sdiff_model_of_cells`, `CellIdentification` and `main_of_identification` |
@@ -53,7 +53,7 @@ lake env lean Audit.lean
 | `HeightTwo/Twisted.lean` | the twisted reflection inequality (display in the proof of Lemma 5.1) |
 | `HeightTwo/Divergent.lean` | `bad_point`, averaging off an arc, `divergent_small` (**Lemma 5.1**, finitary) |
 | `HeightTwo/RoughClass.lean`, `Totient.lean` | rough numbers in a residue class; `k ≤ 2 φ(k)²` |
-| `HeightTwo/Rational.lean` | `etaFree`, `one_bad_class`, `rational_small` (the vanishing lemma of the absolute-modulus note) |
+| `HeightTwo/Rational.lean` | `etaFree`, `one_bad_class`, `rational_small` (the vanishing lemma at rational frequencies with large totient) |
 | `HeightTwo/Uniform.lean` | `Mabs`, the box kernel, `fourier_close` (**Lemma 5.2**, finitary) |
 | `HeightTwo/Pairs.lean` | box averages, pair sums, `pair_replace` and `pair_replace_compl` (**Lemma 5.3**, finitary, for `A` and `A⁰`) |
 | `HeightTwo/CellCDF.lean` | normalized cumulative functions in each residue, including convergence at moving real endpoints |
