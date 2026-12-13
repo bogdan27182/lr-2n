@@ -1,8 +1,12 @@
-import HeightTwo.StepLemma
+module
+
+public import HeightTwo.StepLemma
 
 /-!
 # The third grid lemma of Section 7: the doubling step
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

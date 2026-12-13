@@ -1,9 +1,13 @@
-import HeightTwo.Main
-import HeightTwo.Analytic
+module
+
+public import HeightTwo.Main
+public import HeightTwo.Analytic
 
 /-!
 # From many good grid points to positive strict measure (Lemma 2.4)
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -167,7 +171,7 @@ lemma strictMeasure_ge_of_centres {n : ℕ} {V : Finset ℕ} {C b B γ : ℝ}
     exact hIS k hk htk
   have hsum : ∑ k ∈ Ctr, volume (I k) =
       ∫⁻ t, ∑ k ∈ Ctr, (I k).indicator (fun _ => (1 : ENNReal)) t := by
-    rw [lintegral_finset_sum]
+    rw [lintegral_finsetSum]
     · apply sum_congr rfl; intro k _
       rw [lintegral_indicator_const measurableSet_Ioo, one_mul]
     · intro k _; exact measurable_const.indicator measurableSet_Ioo

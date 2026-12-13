@@ -1,4 +1,6 @@
-import HeightTwo.Basic
+module
+
+public import HeightTwo.Basic
 
 /-!
 # The replacement theorem (Theorem 1.3, Section 8 of the paper)
@@ -10,6 +12,8 @@ that receive no offer and `E0` the set of extras that make no offer. Then
 `|E0| ≤ |S|`, and a blocking extra either lies in `E0` or is offered to a
 child hole, each child receiving at most two offers.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -130,7 +134,7 @@ lemma card_extras_le_unoffered {g n : ℕ} {V : Finset ℕ} :
 
 /-- If no hole is unoffered, `1/(gn)` is a lonely time. -/
 lemma lonely_of_unoffered_empty {g n : ℕ} (hg : g = 1 ∨ g = 2) (hn : 3 ≤ n)
-    {V : Finset ℕ} (hV : V.card = n - 1) (hpos : ∀ v ∈ V, 0 < v ∧ 3 * v ≤ 7 * n)
+    {V : Finset ℕ} (hV : V.card = n - 1) (_hpos : ∀ v ∈ V, 0 < v ∧ 3 * v ≤ 7 * n)
     (hS : unoffered g n V = ∅) :
     IsLonelyTime n V (1 / ((g : ℝ) * n)) := by
   have hsil : silent g n V = ∅ := by
@@ -186,11 +190,11 @@ lemma offer_double {g n : ℕ} (hg : g = 1 ∨ g = 2) {V : Finset ℕ} {d : ℕ}
   have hdiv : g * (2 * d) / g = 2 * d := Nat.mul_div_cancel_left _ hg0
   have hd2 : 2 * d / 2 = d := by omega
   unfold offer
-  rw [if_pos ⟨dvd_mul_right _ _, by rw [hdiv]; exact h1, by rw [hdiv]; exact h2,
+  rw [ite_eq_left ⟨dvd_mul_right _ _, by rw [hdiv]; exact h1, by rw [hdiv]; exact h2,
     by rw [hdiv]; exact dvd_mul_right _ _, by rw [hdiv, hd2]; exact hd⟩, hdiv, hd2]
 
 /-- Distance bound at a rational time `m / q`, packaged for lonely times. -/
-lemma dnear_ge_inv_of_far {n : ℕ} (hn : 0 < n) {m q : ℕ} (hq : 0 < q) (hqn : q ≤ n)
+lemma dnear_ge_inv_of_far {n : ℕ} (_hn : 0 < n) {m q : ℕ} (hq : 0 < q) (hqn : q ≤ n)
     (h : ∀ j : ℤ, (1 : ℝ) ≤ |(m : ℝ) - j * q|) : (1 : ℝ) / n ≤ dnear ((m : ℝ) / q) := by
   have hqr : (0 : ℝ) < q := by exact_mod_cast hq
   have h1 := dnear_div_ge (m : ℝ) hqr 1 h

@@ -1,8 +1,12 @@
-import HeightTwo.Divergent
+module
+
+public import HeightTwo.Divergent
 
 /-!
 # Rough numbers in a residue class
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

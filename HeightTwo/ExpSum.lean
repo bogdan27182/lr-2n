@@ -1,4 +1,6 @@
-import HeightTwo.Extraction
+module
+
+public import HeightTwo.Extraction
 
 /-!
 # Exponential sums: the geometric-progression bound
@@ -6,6 +8,8 @@ import HeightTwo.Extraction
 `e(x) = exp(2πix)`, and `|Σ_{h<N} e((a+h)θ)| ≤ 1/(2‖θ‖)`, used in Lemmas 5.1 and 5.2
 of the paper.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -129,10 +133,10 @@ theorem convolution_identity (Sa Sb Sc : Finset ℤ) (a b c : ℤ → ℂ) :
     apply Finset.sum_congr rfl; intro g _
     rw [Finset.mul_sum]
   rw [hexp]
-  rw [intervalIntegral.integral_finsetSum (fun h _ => (continuous_finset_sum _ (fun g _ =>
-    continuous_finset_sum _ (fun q _ => hcont h g q))).intervalIntegrable _ _)]
+  rw [intervalIntegral.integral_finsetSum (fun h _ => (continuous_finsetSum _ (fun g _ =>
+    continuous_finsetSum _ (fun q _ => hcont h g q))).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl; intro h _
-  rw [intervalIntegral.integral_finsetSum (fun g _ => (continuous_finset_sum _ (fun q _ =>
+  rw [intervalIntegral.integral_finsetSum (fun g _ => (continuous_finsetSum _ (fun q _ =>
     hcont h g q)).intervalIntegrable _ _)]
   apply Finset.sum_congr rfl; intro g _
   rw [intervalIntegral.integral_finsetSum (fun q _ => (hcont h g q).intervalIntegrable _ _)]
@@ -172,11 +176,11 @@ theorem parseval (S : Finset ℤ) (a : ℤ → ℂ) :
   apply Finset.sum_congr rfl; intro h hh
   rw [Finset.sum_singleton]
   simp only [add_zero, mul_one]
-  rw [Finset.sum_ite_eq S h (fun q => a h * (starRingEnd ℂ) (a q)), if_pos hh]
+  rw [Finset.sum_ite_eq S h (fun q => a h * (starRingEnd ℂ) (a q)), ite_eq_left hh]
 
 lemma continuous_expSum (S : Finset ℤ) (a : ℤ → ℂ) (s : ℝ) :
     Continuous (fun θ : ℝ => ∑ h ∈ S, a h * eC (s * ((h : ℝ) * θ))) :=
-  continuous_finset_sum _ (fun h _ => continuous_const.mul
+  continuous_finsetSum _ (fun _ _ => continuous_const.mul
     (continuous_eC.comp (continuous_const.mul (continuous_const.mul continuous_id))))
 
 /-- `|∫ F G H| ≤ (sup |F|) (∫|G|² + ∫|H|²)/2`. -/

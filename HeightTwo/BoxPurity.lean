@@ -1,6 +1,10 @@
-import HeightTwo.Pairs
+module
+
+public import HeightTwo.Pairs
 
 /-! Two-colour pair counts force the small-box averages to be nearly binary. -/
+@[expose] public section
+
 namespace HeightTwo
 open Finset
 noncomputable section
@@ -163,14 +167,14 @@ private theorem impurity_per_denominator {n q M L : ℕ} {V : Finset ℕ} (hL : 
       m h + (pairAt W (realIndicator V) q h + pairAt W (realIndicator H) q h) ≤
       (pairAt W A q h + pairAt W B q h) + (if h∈C then e h else 3) := by
     by_cases hC : h ∈ C
-    · rw [if_pos hC]
+    · rw [ite_eq_left hC]
       have hB := mem_Icc.1 (show h∈interiorWindow n q M L from hC)
       change ((2*n-q+M*L+1:ℕ):ℤ) ≤ h ∧ h ≤ (q:ℤ)-((2*n-q+M*L+1:ℕ):ℤ) at hB
       have hh1 : 1 ≤ h := by omega
       have hg1 : 1 ≤ (q:ℤ)-h := by omega
       have hgW : (q:ℤ)-h ∈ W := by
         change (q:ℤ)-h ∈ win n M L; simp only [win, mem_Icc]; omega
-      simp only [pairAt, hgW, if_true]
+      simp only [pairAt, hgW, ite_true]
       have hAh := realBox_complement (n:=n) V hL (M:=M) hh1 (by omega)
       have hAg := realBox_complement (n:=n) V hL (M:=M) hg1 (by omega)
       -- The weights at the reflected site add to one, so their weighted average
@@ -196,7 +200,7 @@ private theorem impurity_per_denominator {n q M L : ℕ} {V : Finset ℕ} (hL : 
           show 0≤h by omega, show 0≤(q:ℤ)-h by omega]
         split_ifs <;> norm_num
       rw [hraw]; linarith
-    · rw [if_neg hC]
+    · rw [ite_eq_right hC]
       have ht (U : Finset ℕ) : pairAt W (realIndicator U) q h ≤ 1 := by
         unfold pairAt realIndicator; split_ifs <;> norm_num
       have ha := pairAt_nonneg (S:=W) (fun u => (realBox_bounds V M L hL u).1) q h
@@ -212,10 +216,10 @@ private theorem impurity_per_denominator {n q M L : ℕ} {V : Finset ℕ} (hL : 
     rw [← sum_sdiff hc]
     have h1 : (∑ h ∈ W\C, if h∈C then e h else 3) = 3*((W\C).card:ℝ) := by
       have z := sum_congr (s₁:=W\C) rfl (g:=fun _ => (3:ℝ))
-        (fun h hh => if_neg (mem_sdiff.1 hh).2 : ∀ h ∈ W\C, (if h∈C then e h else 3) = 3)
+        (fun h hh => ite_eq_right (mem_sdiff.1 hh).2 : ∀ h ∈ W\C, (if h∈C then e h else 3) = 3)
       rw [z]; simp [mul_comm]
     have h2 : (∑ h ∈ C, if h∈C then e h else 3) = ∑ h ∈ C, e h :=
-      sum_congr rfl (fun h hh => if_pos hh)
+      sum_congr rfl (fun h hh => ite_eq_left hh)
     rw [h1,h2,add_comm]
   rw [es] at sumper
   have c1 := interior_discrepancy_le n q M L V

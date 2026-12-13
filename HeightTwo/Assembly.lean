@@ -1,9 +1,13 @@
-import HeightTwo.Grid
-import HeightTwo.Analytic
+module
+
+public import HeightTwo.Grid
+public import HeightTwo.Analytic
 
 /-!
 # Assembly of the replacement theorem
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

@@ -1,7 +1,11 @@
-import HeightTwo.CellCDF
-import HeightTwo.FreePeriods
+module
+
+public import HeightTwo.CellCDF
+public import HeightTwo.FreePeriods
 
 /-! Passing the physical occupancy bound to reflected increments of the cumulative limit. -/
+@[expose] public section
+
 namespace HeightTwo
 open Finset Filter Topology
 
@@ -137,6 +141,6 @@ theorem physical_period_cell_inequality {m : ℕ} [NeZero m] {ns : ℕ → ℕ}
   change (B j:ℝ)/N j-(A j:ℝ)/N j ≤ m*prefixNat (V j) r (B j)/N j-m*prefixNat (V j) r (A j)/N j+
     m*prefixNat (V j) (b-r) (q j-A j-1)/N j-m*prefixNat (V j) (b-r) (q j-B j-1)/N j+
     m*((E j:ℝ)/N j+1/N j)
-  convert (div_le_div_of_nonneg_right hfin hnR.le) using 1 <;> first | rfl | (try dsimp only [E]); ring
+  convert (div_le_div_of_nonneg_right hfin hnR.le) using 1 <;> ring
 
 end HeightTwo

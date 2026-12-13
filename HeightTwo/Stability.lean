@@ -1,4 +1,6 @@
-import HeightTwo.Rows
+module
+
+public import HeightTwo.Rows
 
 /-!
 # Stability (Theorem 1.2) and the main theorem from the profile extraction
@@ -11,6 +13,8 @@ the reflection identity and monotone profiles) enters through the statement
 identification of the two profiles with the templates, Theorem 1.2, and, with
 Theorem 1.3, the main theorem.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -37,18 +41,18 @@ lemma model_eq_template_two {m : ℕ} (h2 : 2 ∣ m) (U : ZMod m → ℝ)
   constructor
   · rintro ⟨⟨h1, -⟩, h3⟩
     by_cases hv : (v : ZMod 2) = 0
-    · rw [if_pos hv] at h3
+    · rw [ite_eq_left hv] at h3
       have hlt : v < 2 * n := by exact_mod_cast (show (v : ℝ) < 2 * n by linarith)
       obtain ⟨w, rfl⟩ := hpar.1 hv
       exact ⟨w, ⟨by omega, by omega⟩, rfl⟩
-    · rw [if_neg hv] at h3
+    · rw [ite_eq_right hv] at h3
       exfalso
       have : (0 : ℝ) ≤ v := by positivity
       linarith
   · rintro ⟨w, ⟨h1, h2'⟩, rfl⟩
     have hv : (((2 * w : ℕ)) : ZMod 2) = 0 := hpar.2 (dvd_mul_right 2 w)
     refine ⟨⟨by omega, by omega⟩, ?_⟩
-    rw [if_pos hv]
+    rw [ite_eq_left hv]
     have : 2 * w < 2 * n := by omega
     have : ((2 * w : ℕ) : ℝ) < 2 * n := by exact_mod_cast this
     linarith

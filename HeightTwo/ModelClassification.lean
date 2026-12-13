@@ -1,4 +1,6 @@
-import HeightTwo.DoubleLemma
+module
+
+public import HeightTwo.DoubleLemma
 
 /-!
 # Section 7 assembled: classification of the limit profile from the model sets
@@ -8,6 +10,8 @@ The combinatorial classification `profile_classification` needs the hypotheses
 `ModelZero m U` (the model sets `{v ≤ 2n : v < U(v mod m) n}` have vanishing strict
 measure) by the three grid lemmas `model_U0`, `model_step` and `model_double`.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

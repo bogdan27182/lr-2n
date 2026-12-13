@@ -1,12 +1,16 @@
-import HeightTwo.CellWindows
-import HeightTwo.BoxPurity
+module
+
+public import HeightTwo.CellWindows
+public import HeightTwo.BoxPurity
 
 /-! Box purity prevents a limiting cumulative function from having an interval
 on which every secant slope is bounded away from both zero and one. -/
+@[expose] public section
+
 namespace HeightTwo
 open Finset Filter Topology
 
-private lemma small_box_in_band [NeZero Mabs] (r : ZMod Mabs) {n L : ℕ} (V : Finset ℕ)
+private lemma small_box_in_band (r : ZMod Mabs) {n L : ℕ} (V : Finset ℕ)
     (hn : 0 < n) (hL : 0 < L) {a d δ : ℝ} (ha : 0 ≤ a) (had : a < d) (hd : d ≤ 2) (hδ : 0 < δ)
     (hsize : 2 * ((Mabs:ℝ)+1) ≤ (d-a)*n)
     (hpur : (∑ h ∈ Icc 1 (2*n), min (boxAvg V Mabs L (h:ℤ)).re (1-(boxAvg V Mabs L (h:ℤ)).re))
@@ -58,7 +62,7 @@ private lemma small_box_in_band [NeZero Mabs] (r : ZMod Mabs) {n L : ℕ} (V : F
 
 /-- A fixed interior interval in a single residue class cannot have all its limiting
 secant slopes strictly between zero and one with a uniform margin. -/
-theorem cell_no_mixed [NeZero Mabs] {ns : ℕ → ℕ} {Vs : ℕ → Finset ℕ}
+theorem cell_no_mixed {ns : ℕ → ℕ} {Vs : ℕ → Finset ℕ}
     {C : ZMod Mabs → ℝ → ℝ} (hCDF : CellCDFLimit ns Vs C) (hns : Tendsto ns atTop atTop)
     (hrange : ∀ j v, v ∈ Vs j → 1 ≤ v ∧ v ≤ 2*ns j) (hcard : ∀ j, (Vs j).card = ns j - 1)
     (hsmall : Tendsto (fun j => strictMeasure (ns j) (Vs j)) atTop (𝓝 0))

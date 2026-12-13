@@ -1,0 +1,10 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HeightTwo.height_two",
+    "HeightTwo.height_two_stability",
+    "HeightTwo.replacement"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

@@ -1,4 +1,6 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-!
 # Lonely runners with speeds slightly above twice their number
@@ -11,6 +13,8 @@ Convention (as in the paper): `n` is the number of runners including a
 stationary observer, so a speed set `V` has `n - 1` elements and the
 loneliness threshold is `1 / n`.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

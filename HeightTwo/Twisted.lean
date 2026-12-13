@@ -1,8 +1,12 @@
-import HeightTwo.ExpSum
+module
+
+public import HeightTwo.ExpSum
 
 /-!
 # The twisted reflection inequality (the display in the proof of Lemma 5.1)
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

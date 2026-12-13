@@ -1,8 +1,12 @@
-import HeightTwo.Analytic
+module
+
+public import HeightTwo.Analytic
 
 /-!
 # Rough numbers: interval counts and local densities
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -280,7 +284,7 @@ lemma rho_cube_lower (P : ℕ) (hP : 1 ≤ P) : 1 ≤ rho P ^ 3 * (Real.exp (25 
   have hρ := rho_pos P
   have hinv : 1 / rho P ≤ Real.exp (∑ p ∈ primesUpTo P, 1 / ((p : ℝ) - 1)) := by
     rw [rho, one_div, ← prod_inv_distrib, Real.exp_sum]
-    apply prod_le_prod
+    apply prod_le_prod₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       have : 0 < 1 - 1 / (p : ℝ) := by rw [sub_pos, div_lt_one (by linarith)]; linarith
@@ -364,7 +368,7 @@ lemma triple_density (P : ℕ) (hP : 3 ≤ P) (h : ℕ) (h6 : 6 ∣ h) :
           ext r; simp only [mem_filter, mem_erase, mem_range]; tauto
         rw [this, card_erase_of_mem (mem_range.2 hpp.pos), card_range]
       rw [hc, Nat.cast_sub hpp.one_lt.le, Nat.cast_one]
-      simp only [hx, if_pos hp3, mul_zero, Real.exp_zero, mul_one]
+      simp only [hx, ite_eq_left hp3, mul_zero, Real.exp_zero, mul_one]
       have : ((p : ℝ) - 1) / p = 1 - 1 / p := by field_simp
       rw [this]
       calc (1 - 1 / (p : ℝ)) ^ 3 ≤ (1 - 1 / (p : ℝ)) ^ 1 :=
@@ -373,9 +377,9 @@ lemma triple_density (P : ℕ) (hP : 3 ≤ P) (h : ℕ) (h6 : 6 ∣ h) :
     · have h5 : (5 : ℝ) ≤ p := by
         have : 5 ≤ p := by
           by_contra hc; push Not at hc
-          interval_cases p <;> first | omega | exact absurd hpp (by decide)
+          interval_cases p; exact absurd hpp (by decide)
         exact_mod_cast this
-      simp only [hx, if_neg hp3]
+      simp only [hx, ite_eq_right hp3]
       have hc : p - 3 ≤ ((range p).filter (fun r => r ≠ 0 ∧ r ≠ h % p ∧ r ≠ (2 * h) % p)).card := by
         have hsub : (range p) \ {0, h % p, (2 * h) % p} ⊆
             (range p).filter (fun r => r ≠ 0 ∧ r ≠ h % p ∧ r ≠ (2 * h) % p) := by
@@ -419,7 +423,7 @@ lemma triple_density (P : ℕ) (hP : 3 ≤ P) (h : ℕ) (h6 : 6 ∣ h) :
                   have hpP := Nat.lt_succ_iff.1 (mem_range.1 (mem_filter.1 hpS).1)
                   have h5 : 5 ≤ p := by
                     by_contra hc; push Not at hc
-                    interval_cases p <;> first | omega | exact absurd hpp (by decide)
+                    interval_cases p; exact absurd hpp (by decide)
                   exact mem_Ioc.2 ⟨by omega, le_max_of_le_left hpP⟩
                 · intro i _ _; positivity
       _ ≤ ((4 : ℕ) : ℝ)⁻¹ - ((max P 4 : ℕ) : ℝ)⁻¹ :=
@@ -434,7 +438,7 @@ lemma triple_density (P : ℕ) (hP : 3 ≤ P) (h : ℕ) (h6 : 6 ∣ h) :
     _ = ∏ p ∈ primesUpTo P, ((1 - 1 / (p : ℝ)) ^ 3 * Real.exp (-12 * x p)) := by
         rw [prod_mul_distrib, ← Real.exp_sum, rho, ← prod_pow, mul_comm, mul_sum]
     _ ≤ _ := by
-        apply prod_le_prod
+        apply prod_le_prod₀
         · intro p hp
           have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
           have : 0 ≤ 1 - 1 / (p : ℝ) := by rw [sub_nonneg, div_le_one (by linarith)]; linarith

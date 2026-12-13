@@ -1,4 +1,6 @@
-import HeightTwo.Stability
+module
+
+public import HeightTwo.Stability
 
 /-!
 # Compactness of cell densities for profile extraction
@@ -7,6 +9,8 @@ The limit argument of Sections 5–6 starts by passing to a subsequence along wh
 the cell densities of the speed sets converge for every modulus, residue and
 rational interval. The diagonal extraction below uses compactness of `[0,1]^ℕ`.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

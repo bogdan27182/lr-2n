@@ -1,8 +1,12 @@
-import HeightTwo.Rare
+module
+
+public import HeightTwo.Rare
 
 /-!
 # Proposition 3.1, Step 3: the sieve over three-term progressions
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -23,11 +27,11 @@ lemma two_excluded_density (P : ℕ) (hP : 2 ≤ P) (e : ℕ → ℕ)
     have hpr : (0 : ℝ) < p := by exact_mod_cast hpp.pos
     by_cases h2 : p = 2
     · subst h2
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have : ((range 2).filter (fun r => r ≠ 0 ∧ (2 = 2 ∨ r ≠ e 2 % 2))) = {1} := by
         ext r; simp only [mem_filter, mem_range, mem_singleton, true_or, and_true]; omega
       rw [this]; norm_num
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
       have hc : ((range p).filter (fun r => r ≠ 0 ∧ (p = 2 ∨ r ≠ e p % p))).card ≤ p - 2 := by
         have hsub : (range p).filter (fun r => r ≠ 0 ∧ (p = 2 ∨ r ≠ e p % p)) ⊆
             ((range p).erase 0).erase (e p % p) := by
@@ -52,14 +56,14 @@ lemma two_excluded_density (P : ℕ) (hP : 2 ≤ P) (e : ℕ → ℕ)
             linarith
   calc ∏ p ∈ primesUpTo P, (((range p).filter (fun r => r ≠ 0 ∧ (p = 2 ∨ r ≠ e p % p))).card : ℝ) / p
       ≤ ∏ p ∈ primesUpTo P, (if p = 2 then (1 : ℝ) / 2 else (1 - 1 / (p : ℝ)) ^ 2) := by
-        apply prod_le_prod
+        apply prod_le_prod₀
         · intro p _; positivity
         · exact hper
     _ = 2 * rho P ^ 2 := by
-        rw [← mul_prod_erase _ _ h2mem, if_pos rfl, rho, ← mul_prod_erase _ _ h2mem]
+        rw [← mul_prod_erase _ _ h2mem, ite_eq_left rfl, rho, ← mul_prod_erase _ _ h2mem]
         have : ∏ p ∈ (primesUpTo P).erase 2, (if p = 2 then (1 : ℝ) / 2 else (1 - 1 / (p : ℝ)) ^ 2) =
             ∏ p ∈ (primesUpTo P).erase 2, (1 - 1 / (p : ℝ)) ^ 2 := by
-          apply prod_congr rfl; intro p hp; rw [if_neg (ne_of_mem_erase hp)]
+          apply prod_congr rfl; intro p hp; rw [ite_eq_right (ne_of_mem_erase hp)]
         rw [this, mul_pow, prod_pow]; norm_num; ring
 
 lemma mod_mod_primorial {P x p : ℕ} (hp : p ∈ primesUpTo P) : (x % primorial P) % p = x % p :=
@@ -84,7 +88,7 @@ lemma card_residue_upper (A B W : ℕ) (hAB : A ≤ B) (hW : 0 < W) (R : Finset 
 
 /-- Class 2: `q` and `2z - q` both rough. -/
 lemma card_class2 (P : ℕ) (hP : 2 ≤ P) (A B z : ℕ) (hAB : A ≤ B) (hz : Nat.Coprime z (primorial P))
-    (hBz : B ≤ 2 * z) :
+    (_hBz : B ≤ 2 * z) :
     (((Ioc A B).filter (fun q => Nat.Coprime q (primorial P) ∧
       Nat.Coprime (2 * z - q) (primorial P))).card : ℝ) ≤ 2 * rho P ^ 2 * ((B : ℝ) - A) + primorial P := by
   set W := primorial P
@@ -187,7 +191,7 @@ lemma coprime_sub_of_mod_ne {P q h : ℕ} (hhq : h ≤ q)
   exact this.symm
 
 /-- Facts about a pair `(h, q)` counted in Step 3. -/
-lemma tq_facts {τ δ : ℝ} (hτ0 : 0 < τ) (hτ : τ ≤ 1 / 100) (hδ0 : 0 < δ) (hδτ : δ ≤ τ / 32)
+lemma tq_facts {τ δ : ℝ} (_hτ0 : 0 < τ) (hτ : τ ≤ 1 / 100) (hδ0 : 0 < δ) (hδτ : δ ≤ τ / 32)
     {P n : ℕ} (hP : 2 ≤ P) (hn : 1 ≤ n) {V : Finset ℕ} {h q : ℕ} (hh : h ∈ lowH τ n V)
     (hqI : q ∈ Ioc ⌊(2 + δ) * n⌋₊ (⌈(2 + 2 * δ) * n⌉₊ - 1)) (hqR : q % primorial P ∈ Rtrip P h) :
     Nat.Coprime q (primorial P) ∧ Nat.Coprime (q - h) (primorial P) ∧
@@ -204,7 +208,7 @@ lemma tq_facts {τ δ : ℝ} (hτ0 : 0 < τ) (hτ : τ ≤ 1 / 100) (hδ0 : 0 < 
   have hnr : (1 : ℝ) ≤ n := by exact_mod_cast hn
   have hhr : (h : ℝ) ≤ τ * n / 2 := hh2
   have h2q : 2 * h < q := by
-    have : (2 * h : ℝ) < q := by push_cast; nlinarith
+    have : (2 * h : ℝ) < q := by nlinarith
     exact_mod_cast this
   refine ⟨hcq, coprime_sub_of_mod_ne (by omega) (fun p hp => (hres' p hp).2.1),
     coprime_sub_of_mod_ne (by omega) (fun p hp => (hres' p hp).2.2), hqQ, ?_, ?_, h2q⟩
@@ -262,8 +266,8 @@ lemma sum_T1_le :
     obtain ⟨-, -, -, -, -, -, h2q⟩ := tq_facts hτ0 hτ hδ0 hδτ hP hn hhH hqI hqR
     have h2hV : 2 * h ∈ V := (mem_filter.1 hhH).2.2.2.2
     refine mem_filter.2 ⟨mem_range.2 (by omega), ?_, ?_⟩
-    · unfold Ncount; rw [if_pos hV1]; omega
-    · rw [Nat.mod_eq_of_lt h2q]; unfold Ncount; rw [if_pos h2hV, if_pos hV2]
+    · unfold Ncount; rw [ite_eq_left hV1]; omega
+    · rw [Nat.mod_eq_of_lt h2q]; unfold Ncount; rw [ite_eq_left h2hV, ite_eq_left hV2]
   exact_mod_cast card_le_card hsub
 
 lemma sum_T2_le :
@@ -396,7 +400,7 @@ theorem prop31 : ∃ η : ℝ, 0 < η ∧ ∀ τ : ℝ, 0 < τ → τ ≤ 1 / 10
   set ρ := rho P with hρdef
   have hρ0 : 0 < ρ := rho_pos P
   have hρ1 : ρ ≤ 1 := by
-    apply prod_le_one
+    apply prod_le_one₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       rw [sub_nonneg, div_le_one (by linarith)]; linarith
@@ -463,13 +467,13 @@ theorem prop31 : ∃ η : ℝ, 0 < η ∧ ∀ τ : ℝ, 0 < τ → τ ≤ 1 / 10
   have hceil := Nat.ceil_lt_add_one (show 0 ≤ (2 + 2 * δ) * (n : ℝ) by positivity)
   have hceil' := Nat.le_ceil ((2 + 2 * δ) * (n : ℝ))
   have hceil1 : 1 ≤ ⌈(2 + 2 * δ) * (n : ℝ)⌉₊ := by
-    have : (1 : ℝ) ≤ ⌈(2 + 2 * δ) * (n : ℝ)⌉₊ := by nlinarith
+    have : (1 : ℝ) ≤ ⌈(2 + 2 * δ) * (n : ℝ)⌉₊ := by nlinarith only [hδ0, hnr, hceil']
     exact_mod_cast this
   have hBr : (B : ℝ) ≤ (2 + 2 * δ) * n := by rw [hB, Nat.cast_sub hceil1]; push_cast; linarith
   have hBr' : (2 + 2 * δ) * (n : ℝ) - 1 ≤ B := by rw [hB, Nat.cast_sub hceil1]; push_cast; linarith
   have hδn : 2 ≤ δ * n := by rw [div_le_iff₀ hδ0] at hn4; linarith
   have hAB : A ≤ B := by
-    have : (A : ℝ) ≤ B := by nlinarith
+    have : (A : ℝ) ≤ B := by linarith only [hAr', hBr', hδn]
     exact_mod_cast this
   set X : ℝ := (B : ℝ) - A with hX
   have hXlo : δ * n - 1 ≤ X := by rw [hX]; linarith
@@ -536,7 +540,7 @@ theorem prop31 : ∃ η : ℝ, 0 < η ∧ ∀ τ : ℝ, 0 < τ → τ ≤ 1 / 10
           obtain ⟨hzK, hzc, -⟩ := mem_filter.1 hz
           obtain ⟨-, hz1, -⟩ := mem_filter.1 hzK
           have hBz : B ≤ 2 * z := by
-            have : (B : ℝ) ≤ 2 * z := by nlinarith
+            have : (B : ℝ) ≤ 2 * z := by nlinarith only [hBr, hz1, hτ, hδ1000, hn0]
             exact_mod_cast this
           exact card_class2 P (by omega) A B z hAB hzc hBz
       _ = M * (2 * ρ ^ 2 * X + W) := by rw [sum_const, nsmul_eq_mul]
@@ -552,8 +556,8 @@ theorem prop31 : ∃ η : ℝ, 0 < η ∧ ∀ τ : ℝ, 0 < τ → τ ≤ 1 / 10
   have haX : 0 ≤ a * X - W := by
     have : W ≤ a * (δ * n - 1) := by
       have := mul_le_mul_of_nonneg_left hδn1 ha0.le
-      rw [mul_add, mul_div_cancel₀ _ ha0.ne'] at this; nlinarith
-    nlinarith
+      rw [mul_add, mul_div_cancel₀ _ ha0.ne'] at this; linarith only [this]
+    exact sub_nonneg.mpr (this.trans (mul_le_mul_of_nonneg_left hXlo ha0.le))
   have hmain : τ * n / 200 * (a * X - W) ≤
       (6 / P + 2 * Real.sqrt δ) * ρ * δ * (n : ℝ) ^ 2 + β' * (n : ℝ) ^ 2 + 2 * (M * (2 * ρ ^ 2 * X + W)) := by
     calc τ * n / 200 * (a * X - W) ≤ (H.card : ℝ) * (a * X - W) :=
@@ -585,15 +589,15 @@ theorem prop31 : ∃ η : ℝ, 0 < η ∧ ∀ τ : ℝ, 0 < τ → τ ≤ 1 / 10
       rw [hac]; ring
     have h3 : τ * n / 200 * (1600 * c * ρ ^ 3 + W) ≤ (c * τ * ρ ^ 3 * δ) * (n : ℝ) ^ 2 := by
       have := mul_le_mul_of_nonneg_left hδn2 (show 0 ≤ τ * n / 200 by positivity)
-      nlinarith
+      linarith only [this]
     linarith
   have hclass : 2 * (2 * ρ ^ 2 * X + W) ≤ 5 * ρ ^ 2 * δ * n := by
     have := mul_le_mul_of_nonneg_left hXhi (show 0 ≤ 4 * ρ ^ 2 by positivity)
-    nlinarith
+    linarith only [this, hδn3]
   have hM0 : 0 ≤ M := Nat.cast_nonneg _
   have hkey : 4 * (c * τ * ρ ^ 3 * δ) * (n : ℝ) ^ 2 ≤ M * (5 * ρ ^ 2 * δ * n) := by
     have := mul_le_mul_of_nonneg_left hclass hM0
-    nlinarith
+    linarith only [this, hlhs, hsix, hmain]
   -- conclude
   have hgoal : 64 * c / 235 * ρ * (47 * τ / 16) * n = (4 * c / 5) * τ * ρ * n := by ring
   rw [hgoal]

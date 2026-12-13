@@ -1,9 +1,13 @@
-import HeightTwo.Rough
-import HeightTwo.FreeDenom
+module
+
+public import HeightTwo.Rough
+public import HeightTwo.FreeDenom
 
 /-!
 # Proposition 3.1, Step 1: a rare pattern above `2n`
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -153,7 +157,7 @@ set_option maxHeartbeats 2000000 in
 lemma step1_good_grid {n q h : ℕ} {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) (hn3 : 3 ≤ n)
     {V : Finset ℕ} (hV : ∀ v ∈ V, 1 ≤ v ∧ v ≤ 2 * n)
     (hq1 : (2 + δ) * n < q) (hq2 : (q : ℝ) < (2 + 2 * δ) * n) (hqodd : q % 2 = 1)
-    (hh1 : 1 ≤ h) (hhq : h < q) (hco : Nat.Coprime h q)
+    (hh1 : 1 ≤ h) (hhq : h < q) (_hco : Nat.Coprime h q)
     (hN0 : Ncount V q h = 0) (hN2 : Ncount V q ((2 * h) % q) ≤ 1)
     (hm1 : Real.sqrt δ * n ≤ ((2 * h) % q : ℕ)) (hm2 : Real.sqrt δ * n ≤ ((q - (2 * h) % q : ℕ) : ℝ))
     {ℓ : ℕ} (hhl : h * ℓ % q = 1) :
@@ -252,7 +256,7 @@ lemma step1_good_grid {n q h : ℕ} {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 /
     have hNc : ¬ (c₂ ∈ V ∧ q - c₂ ∈ V) := by
       rintro ⟨h1, h2⟩
       unfold Ncount at hN2
-      rw [if_pos h1, if_pos h2] at hN2; omega
+      rw [ite_eq_left h1, ite_eq_left h2] at hN2; omega
     have hq6 : (6 : ℝ) ≤ q := by
       have : (3 : ℝ) ≤ n := by exact_mod_cast hn3
       nlinarith
@@ -285,7 +289,7 @@ lemma step1_good_grid {n q h : ℕ} {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 /
     rcases hcases with hvc | hvc
     · -- `v = c₂` sits at residue `+2`
       have hcV : c₂ ∈ V := hvc ▸ hv
-      have hs1 : s = 1 := by rw [hs, if_pos hcV]
+      have hs1 : s = 1 := by rw [hs, ite_eq_left hcV]
       set m : ℤ := 2 * (t : ℤ) - (k : ℤ) * ℓ
       have hvl : ((v * ℓ : ℕ) : ℝ) = 2 + q * m := by
         have : ((v * ℓ : ℕ) : ℤ) = 2 + q * m := by
@@ -302,7 +306,7 @@ lemma step1_good_grid {n q h : ℕ} {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 /
     · -- `v = q - c₂` sits at residue `-2`
       have hcV : q - c₂ ∈ V := hvc ▸ hv
       have hc2V : c₂ ∉ V := fun h => hNc ⟨h, hcV⟩
-      have hs1 : s = -1 := by rw [hs, if_neg hc2V]
+      have hs1 : s = -1 := by rw [hs, ite_eq_right hc2V]
       set m : ℤ := ℓ - 2 * (t : ℤ) + (k : ℤ) * ℓ
       have hvl : ((v * ℓ : ℕ) : ℝ) = -2 + q * m := by
         have : ((v * ℓ : ℕ) : ℤ) = -2 + q * m := by
@@ -410,7 +414,7 @@ lemma sum_nonprim_le (P A B : ℕ) (hP : 1 ≤ P) (hAB : A ≤ B) (Qs : Finset �
     · rintro ⟨⟨hq, hpq⟩, ⟨-, -⟩, hp, -⟩
       exact ⟨hq, hp, hpq, by have := (hQ q hq).1; omega⟩
   have hρ1 : rho P ≤ 1 := by
-    apply prod_le_one
+    apply prod_le_one₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       rw [sub_nonneg, div_le_one (by linarith)]; linarith
@@ -430,7 +434,7 @@ lemma sum_nonprim_le (P A B : ℕ) (hP : 1 ≤ P) (hAB : A ≤ B) (Qs : Finset �
       · intro q hq
         obtain ⟨hqQ, j, rfl⟩ := mem_filter.1 hq
         obtain ⟨hAq, hqB, hcop⟩ := hQ (p * j) hqQ
-        simp only [coe_filter, Set.mem_setOf_eq, Nat.mul_div_cancel_left _ hp0, mem_Ioc]
+        simp only [coe_filter, Set.mem_ofPred_eq, Nat.mul_div_cancel_left _ hp0, mem_Ioc]
         refine ⟨⟨?_, ?_⟩, Nat.Coprime.coprime_dvd_left (dvd_mul_left j p) hcop⟩
         · rw [Nat.div_lt_iff_lt_mul hp0]; linarith [mul_comm p j]
         · rw [Nat.le_div_iff_mul_le hp0]; linarith [mul_comm p j]
@@ -536,7 +540,7 @@ noncomputable def invMod (q h : ℕ) : ℕ :=
 lemma invMod_spec {q h : ℕ} (hc : Nat.Coprime h q) (hq : 1 < q) :
     h * invMod q h % q = 1 ∧ invMod q h < q := by
   unfold invMod
-  rw [dif_pos ⟨hc, hq⟩]
+  rw [dite_eq_left ⟨hc, hq⟩]
   have := Classical.choose_spec (Nat.exists_mul_mod_eq_one_of_coprime hc hq)
   exact ⟨this.2, this.1⟩
 
@@ -772,7 +776,7 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
   have hceil := Nat.ceil_lt_add_one (show 0 ≤ (2 + 2 * δ) * (n : ℝ) by positivity)
   have hceil' := Nat.le_ceil ((2 + 2 * δ) * (n : ℝ))
   have hceil1 : 1 ≤ ⌈(2 + 2 * δ) * (n : ℝ)⌉₊ := by
-    have : (1 : ℝ) ≤ ⌈(2 + 2 * δ) * (n : ℝ)⌉₊ := by nlinarith
+    have : (1 : ℝ) ≤ ⌈(2 + 2 * δ) * (n : ℝ)⌉₊ := by nlinarith only [hδ0, hnr, hceil']
     exact_mod_cast this
   have hBr : (B : ℝ) ≤ (2 + 2 * δ) * n := by
     rw [hB, Nat.cast_sub hceil1]; push_cast; linarith
@@ -780,13 +784,13 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
     rw [hB, Nat.cast_sub hceil1]; push_cast; linarith
   have hδn : 3 ≤ δ * n := by rw [div_le_iff₀ hδ0] at hnδ; linarith
   have hAB : A ≤ B := by
-    have : (A : ℝ) ≤ B := by nlinarith
+    have : (A : ℝ) ≤ B := by linarith only [hAr', hBr', hδn]
     exact_mod_cast this
   have hBA : (B : ℝ) - A ≤ δ * n + 1 := by linarith
   have hBA0 : (0 : ℝ) ≤ (B : ℝ) - A := by have : (A : ℝ) ≤ B := by exact_mod_cast hAB
                                           linarith
   have hρ1 : rho P ≤ 1 := by
-    apply prod_le_one
+    apply prod_le_one₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       rw [sub_nonneg, div_le_one (by linarith)]; linarith
@@ -800,7 +804,7 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
     intro q hq
     obtain ⟨hq1, hq2, hqodd, -, -, -⟩ := mem_Qplus hδ0 (by omega) hq
     have hqn : 2 * n < q := by
-      have : (2 * n : ℝ) < q := by nlinarith
+      have : (2 * n : ℝ) < q := by linarith only [hq1, hδn]
       exact_mod_cast this
     have hV' : ∀ v ∈ V, 1 ≤ v ∧ v < q := fun v hv => ⟨(hV v hv).1, by have := (hV v hv).2; omega⟩
     have h1 := viol_le_empty hqodd hV' (by omega)
@@ -850,7 +854,7 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
   -- size bounds
   have hLr : (L : ℝ) ≤ Real.sqrt δ * n + 1 := by
     have := Nat.ceil_lt_add_one (show 0 ≤ Real.sqrt δ * (n : ℝ) by positivity); linarith
-  have hB3 : (B : ℝ) ≤ 3 * n := by nlinarith
+  have hB3 : (B : ℝ) ≤ 3 * n := by nlinarith only [hBr, hδ, hnr]
   have hlogB : (1 + Real.log B) ≤ 1 + 2 * Real.sqrt (3 * n) := by
     rcases Nat.eq_zero_or_pos B with h0 | h0
     · rw [h0, Nat.cast_zero, Real.log_zero]
@@ -862,7 +866,7 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
   have hsq3 : Real.sqrt (3 * (n : ℝ)) ≤ 2 * Real.sqrt n := by
     rw [Real.sqrt_mul (by norm_num)]
     have : Real.sqrt 3 ≤ 2 := by rw [Real.sqrt_le_left (by norm_num)]; norm_num
-    nlinarith [Real.sqrt_nonneg (n : ℝ)]
+    exact mul_le_mul_of_nonneg_right this (Real.sqrt_nonneg _)
   -- main terms
   have hm1 : 2 * B * rho P * ((B : ℝ) - A) / P ≤ 6 / P * rho P * δ * (n : ℝ) ^ 2 + 6 * n := by
     have hPr : (3 : ℝ) ≤ P := by exact_mod_cast hP
@@ -875,14 +879,14 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
           (4 + 4 * δ) * (rho P * δ * (n : ℝ) ^ 2) + (4 + 4 * δ) * rho P * n := by ring
       have h3 : (4 + 4 * δ) * (rho P * δ * (n : ℝ) ^ 2) ≤ 6 * (rho P * δ * (n : ℝ) ^ 2) := by
         have : 0 ≤ rho P * δ * (n : ℝ) ^ 2 := by positivity
-        nlinarith
+        exact mul_le_mul_of_nonneg_right (by linarith only [hδ]) this
       have h4 : (4 + 4 * δ) * rho P * n ≤ 6 * n := by
-        have : (4 + 4 * δ) * rho P ≤ 6 := by nlinarith
-        nlinarith
+        have : (4 + 4 * δ) * rho P ≤ 6 := by nlinarith only [hδ, hρ0, hρ1]
+        exact mul_le_mul_of_nonneg_right this (Nat.cast_nonneg _)
       rw [e]; linarith
     have e : (6 / P * rho P * δ * (n : ℝ) ^ 2 + 6 * n) * P = 6 * rho P * δ * (n : ℝ) ^ 2 + 6 * n * P := by
       field_simp
-    rw [e]; nlinarith
+    rw [e]; nlinarith only [h1, h2, hPr, hnr]
   have hm2 : ((Qplus δ P n).card : ℝ) * (2 * L) ≤
       2 * Real.sqrt δ * rho P * δ * (n : ℝ) ^ 2 + (6 + 6 * W) * n + 2 + 2 * W := by
     have hc1 : ((Qplus δ P n).card : ℝ) ≤ rho P * (δ * n + 1) + W := by
@@ -894,16 +898,16 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
             2 * rho P + 2 * W * Real.sqrt δ * n + 2 * W := by ring
       _ ≤ _ := by
           have e1 : 2 * rho P * δ * n ≤ 2 * n := by
-            have : rho P * δ ≤ 1 := by nlinarith
-            nlinarith
+            have : rho P * δ ≤ 1 := by nlinarith only [hρ1, hδ0, hδ]
+            nlinarith only [this, hnr]
           have e2 : 2 * rho P * Real.sqrt δ * n ≤ 2 * n := by
-            have : rho P * Real.sqrt δ ≤ 1 := by nlinarith
-            nlinarith
+            have : rho P * Real.sqrt δ ≤ 1 := by nlinarith only [hρ1, hsq, hsqs]
+            nlinarith only [this, hnr]
           have e3 : 2 * (W : ℝ) * Real.sqrt δ * n ≤ 2 * W * n := by
-            have : (W : ℝ) * Real.sqrt δ ≤ W := by nlinarith
-            nlinarith
+            have : (W : ℝ) * Real.sqrt δ ≤ W := by nlinarith only [hW, hsqs]
+            nlinarith only [this, hnr]
           have e4 : (0 : ℝ) ≤ W * n := by positivity
-          nlinarith
+          linarith only [e1, e2, e3, e4, hρ1]
   have hm3 : 2 * B * (2 + (W : ℝ)) * (1 + Real.log B) ≤ 6 * n * (2 + W) * (1 + 4 * Real.sqrt n) := by
     have : (1 + Real.log B) ≤ 1 + 4 * Real.sqrt n := by linarith
     have hpos : 0 ≤ 1 + Real.log B := by
@@ -918,9 +922,11 @@ theorem rare {δ : ℝ} (hδ0 : 0 < δ) (hδ : δ ≤ 1 / 1000) {P : ℕ} (hP : 
   have hn1 : (1 : ℝ) ≤ n := by linarith
   have hlow : (6 * n : ℝ) + ((6 + 6 * W) * n + 2 + 2 * W) + 6 * n * (2 + W) * (1 + 4 * Real.sqrt n) ≤
       (20 * (2 + W) + 1000 / δ) * n + 60 * (2 + W) * n * Real.sqrt n := by
-    have : (2 + 2 * (W : ℝ)) ≤ (2 + 2 * W) * n := by nlinarith
+    have : (2 + 2 * (W : ℝ)) ≤ (2 + 2 * W) * n := by nlinarith only [hW, hn1]
     have h1000 : 0 ≤ 1000 / δ * n := by positivity
-    nlinarith [Real.sqrt_nonneg (n : ℝ)]
+    linarith only [this, h1000, hn1,
+      show 0 ≤ (2 + (W : ℝ)) * n * Real.sqrt n by positivity,
+      show 0 ≤ (W : ℝ) * n by positivity]
   linarith
 
 end HeightTwo

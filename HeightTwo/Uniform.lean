@@ -1,5 +1,7 @@
-import HeightTwo.Rational
-import HeightTwo.Totient
+module
+
+public import HeightTwo.Rational
+public import HeightTwo.Totient
 
 /-!
 # Lemma 5.2 (uniform Fourier approximation), finitary and uniform in `V`
@@ -11,6 +13,8 @@ uniformly small once `L M J ≤ n` with `J` large: at divergent frequencies by L
 near `a/k` with `k ∣ M` because `K_L ≈ 1`, and near `a/k` with `k ∤ M` by the vanishing
 lemma (`φ(k) > 1/η`).
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -47,6 +51,8 @@ lemma Mabs_pos : 0 < Mabs := by
   simp only [id] at hk0
   have := (mem_filter.1 hk).2.1
   omega
+
+instance : NeZero Mabs := ⟨Mabs_pos.ne'⟩
 
 /-- Reduction of a frequency close to `z/k` to lowest terms. -/
 lemma reduce_rational (θ : ℝ) {k : ℕ} (hk : 1 ≤ k) :

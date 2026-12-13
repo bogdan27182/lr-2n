@@ -1,8 +1,12 @@
-import HeightTwo.CellReflection
-import HeightTwo.CellPurity
-import HeightTwo.Cutoff
+module
+
+public import HeightTwo.CellReflection
+public import HeightTwo.CellPurity
+public import HeightTwo.Cutoff
 
 /-! # Height-two cell identification and the unconditional theorems -/
+
+@[expose] public section
 
 namespace HeightTwo
 open Filter Topology
@@ -32,7 +36,6 @@ reflection about a single unit residue. -/
 theorem cellIdentification : CellIdentification := by
   classical
   intro ns Vs D hns hcard hrange hsmall hD
-  let : NeZero Mabs := ⟨Mabs_pos.ne'⟩
   obtain ⟨C,hC⟩ := exists_cellCDFLimit (m:=Mabs) hns hcard hrange hD
   obtain ⟨b,τ,Λ,hb,hτ,hper⟩ := physical_free_periods Mabs_pos hns hrange hcard hsmall
   have hpair := fun i r x y hx hxy hy => physical_period_cell_inequality hC hns hrange

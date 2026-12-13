@@ -1,4 +1,6 @@
-import HeightTwo.Reflection
+module
+
+public import HeightTwo.Reflection
 
 /-!
 # The combinatorial core of the classification (Section 7 of the paper)
@@ -9,6 +11,8 @@ Together with the symmetry `U r + U (b - r) = 2` (formula (6.1)) and the mass
 condition, they force `U` to be the profile of `{1, …, n-1}` or of
 `{2, 4, …, 2n-2}`.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -217,7 +221,7 @@ theorem profile_classification {m : ℕ} [NeZero m] (U : ZMod m → ℝ) (b : ZM
     rcases hvals r with h | h | h
     · have hZi : Z i := by simp only [hZ]; rw [← hr]; exact h
       have : φ r ≠ 0 := by rw [hφr, (hZiff i).1 hZi]; decide
-      rw [if_neg this, h]
+      rw [ite_eq_right this, h]
     · exfalso
       rcases h01 (φ i) with hz | hz
       · have := (h2iff i).2 hz
@@ -225,7 +229,7 @@ theorem profile_classification {m : ℕ} [NeZero m] (U : ZMod m → ℝ) (b : ZM
       · have := (hZiff i).2 hz
         simp only [hZ] at this; rw [← hr] at this; linarith
     · have : φ r = 0 := by rw [hφr]; exact (h2iff i).1 (by rw [← hr]; exact h)
-      rw [if_pos this, h]
+      rw [ite_eq_left this, h]
   · -- `m` odd: then `T` is everything, so `0 ∈ Z`, a contradiction
     exfalso
     have h2u : IsUnit (2 : ZMod m) := by

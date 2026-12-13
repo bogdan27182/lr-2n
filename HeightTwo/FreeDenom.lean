@@ -1,10 +1,14 @@
-import HeightTwo.Centres
+module
+
+public import HeightTwo.Centres
 
 /-!
 # Proposition 3.1: free denominators just below twice the population
 
 Step 2: occupied low doubles.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

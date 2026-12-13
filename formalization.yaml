@@ -1,0 +1,144 @@
+version: v0.4
+
+project:
+  name: The lonely runner conjecture for speeds slightly above twice the number of runners
+  description: >-
+    Let n runners start together on a unit circle, one of them stationary.
+    For some absolute ε > 0 and all sufficiently large n, every set of n − 1
+    distinct positive integer speeds at most (2 + ε)n admits a rational time
+    when all moving runners are at distance at least 1/n from the stationary
+    runner.
+    The proof combines two results. Along any sequence with n tending to infinity,
+    suppose only o(n) speeds exceed 2n and the measure of times in [0,1) with
+    all distances strictly greater than 1/n tends to zero. Then o(n)
+    replacements suffice to obtain the first n − 1 positive integers
+    or their doubles. For some absolute α > 0 and all sufficiently large n,
+    at most αn replacements in either set preserve a lonely time
+    provided that all resulting speeds are at most 7n/3.
+  authors:
+    - Bogdan Dumitru
+    - Mihai Nacu
+  responsible_maintainers:
+    - Bogdan Dumitru
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11J71, 11B75]
+
+sources:
+  - title: The lonely runner conjecture for speeds slightly above twice the number of runners
+    authors: [Bogdan Dumitru, Mihai Nacu]
+    type: paper
+    relationship: formalizes
+    id: B. Dumitru and M. Nacu, manuscript, version 3, 5 December 2026
+    location: Theorems 1.1, 1.2 and 1.3
+    note: >-
+      The authors' manuscript states the three results in the convention n = k + 1,
+      where k is the number of moving runners. The README describes the proof
+      in Lean and the differences from the manuscript. A public manuscript
+      identifier was unavailable at the time of this port.
+  - title: Some remarks on the lonely runner conjecture
+    authors: [Terence Tao]
+    type: paper
+    relationship: background
+    id: https://arxiv.org/abs/1701.02048
+    location: Proposition 1.5
+    note: The earlier speed bound of 1.2k for k moving runners.
+  - title: Coprime mappings and lonely runners
+    authors: [Tom Bohman, Fei Peng]
+    type: paper
+    relationship: background
+    id: https://doi.org/10.1112/mtk.12131
+    location: Theorem 1.3
+    note: An earlier bound below 2k obtained by coprime mappings.
+  - title: Coprime matchings
+    authors: [Carl Pomerance]
+    type: paper
+    relationship: background
+    id: https://math.colgate.edu/~integers/w2/w2.pdf
+    location: Integers 22 (2022), A2, pp. 1–2
+    note: Reduces the deficit below 2k to a constant times (log k)².
+
+related_formalizations:
+  - id: https://github.com/bogdan27182/lr-2n/tree/d0e9501e5db12962b0fe3297b265223a886e2bfa
+    relationship: builds-on
+    note: >-
+      The authors' Lean 4.33.1 development cited in the manuscript. This version
+      ports those proofs to Lean and Mathlib 4.36.0, adopts the Lean module
+      system and adds an independent statement of the three results for Comparator.
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: >-
+        Developed and checked mathematical arguments, wrote the Lean proof of
+        cell identification and completed the stability and main theorems.
+    - method: agent
+      models: [Anthropic Claude]
+      tool_setup: >-
+        Developed and checked proof arguments, including the fixed-modulus
+        approach. Wrote the Lean proofs of replacement, the reduction to
+        stability, the classification and the finite Fourier estimates.
+    - method: agent
+      models: [Google Gemini]
+      tool_setup: >-
+        Reviewed mathematical arguments and checked references during proof
+        development.
+    - method: agent
+      framework: OpenAI Codex
+      models: [GPT-6]
+      tool_setup: >-
+        Migrated the Lean code, prepared the Comparator declarations and
+        project metadata, and ran local verification.
+  notes: >-
+    The authors proposed the initial approach via equally spaced runners in
+    a larger race, directed the search and checked the mathematical proof.
+    Generative AI systems developed and reviewed the proof and wrote the Lean
+    formalization.
+
+status:
+  scope: >-
+    All three stated theorems are proved. The main and replacement theorems
+    are asymptotic and allow equality at distance 1/n. The formal statements
+    give existential constants. Explicit numerical values and the general
+    conjecture for unrestricted speeds lie outside their scope. The only
+    placeholders are the three independent Comparator challenge statements.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: HeightTwo.height_two
+      file: HeightTwo/Identification.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HeightTwo.height_two_stability
+      file: HeightTwo/Identification.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+    - declaration: HeightTwo.replacement
+      file: HeightTwo/Assembly.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+
+fidelity:
+  divergences: >-
+    The theorem statements agree with Theorems 1.1–1.3. Lean measures strict
+    times on [0,1), a fundamental domain for the circle. The proof uses the
+    constant 4 in place of 2 in the auxiliary row estimate. It obtains cutoffs
+    from finite Fourier estimates, box averages and cumulative counts at a
+    fixed modulus. The formal replacement statement gives the existence of
+    α and N, with no separate claim about their computability.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    The authors checked the mathematical proof as reported in the manuscript.
+    Claude, Codex and Gemini reviewed arguments during development. Codex
+    compared the three Lean statements with the manuscript and checked the
+    port locally. This account makes no claim of external peer review.

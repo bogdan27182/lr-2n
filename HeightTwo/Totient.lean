@@ -1,8 +1,12 @@
-import HeightTwo.Divergent
+module
+
+public import HeightTwo.Divergent
 
 /-!
 # A lower bound for Euler's totient: `k ≤ 2 φ(k)²`
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

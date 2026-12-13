@@ -1,8 +1,12 @@
-import HeightTwo.Uniform
+module
+
+public import HeightTwo.Uniform
 
 /-!
 # Lemma 5.3 (pair counts), finitary: replacing `V` by its box average in pair sums
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -84,7 +88,7 @@ lemma sum_boxAvg_eC {V : Finset ℕ} {n M L : ℕ} (hV : ∀ v ∈ V, 1 ≤ v �
   rw [hshift, Finset.sum_mul]
   apply sum_congr rfl
   intro v _
-  rw [← eC_add]; congr 1; push_cast; ring
+  rw [← eC_add]; congr 1; ring
 
 /-- Pair sums `Σ_{q ∈ Q} Σ_{h + g = q} a(h) b(g)` over a window `S`. -/
 noncomputable def pairSum (S Q : Finset ℤ) (a b : ℤ → ℂ) : ℂ :=

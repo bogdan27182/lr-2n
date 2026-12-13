@@ -1,7 +1,11 @@
-import HeightTwo.CellCDF
-import HeightTwo.Pairs
+module
+
+public import HeightTwo.CellCDF
+public import HeightTwo.Pairs
 
 /-! Physical box averages as increments of the cumulative limit in one residue class. -/
+
+@[expose] public section
 
 namespace HeightTwo
 

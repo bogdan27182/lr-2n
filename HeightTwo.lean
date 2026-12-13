@@ -1,30 +1,32 @@
-import HeightTwo.Basic
-import HeightTwo.Replacement
-import HeightTwo.Grid
-import HeightTwo.Analytic
-import HeightTwo.Assembly
-import HeightTwo.Main
-import HeightTwo.Centres
-import HeightTwo.FreeDenom
-import HeightTwo.Rough
-import HeightTwo.Rare
-import HeightTwo.Step3
-import HeightTwo.Reflection
-import HeightTwo.Classification
-import HeightTwo.PairCount
-import HeightTwo.StepLemma
-import HeightTwo.DoubleLemma
-import HeightTwo.ModelClassification
-import HeightTwo.Rows
-import HeightTwo.Stability
-import HeightTwo.Extraction
-import HeightTwo.ExpSum
-import HeightTwo.Equidist
-import HeightTwo.Twisted
-import HeightTwo.Divergent
-import HeightTwo.RoughClass
-import HeightTwo.Totient
-import HeightTwo.Rational
-import HeightTwo.Uniform
-import HeightTwo.Pairs
-import HeightTwo.Identification
+module
+
+public import HeightTwo.Basic
+public import HeightTwo.Replacement
+public import HeightTwo.Grid
+public import HeightTwo.Analytic
+public import HeightTwo.Assembly
+public import HeightTwo.Main
+public import HeightTwo.Centres
+public import HeightTwo.FreeDenom
+public import HeightTwo.Rough
+public import HeightTwo.Rare
+public import HeightTwo.Step3
+public import HeightTwo.Reflection
+public import HeightTwo.Classification
+public import HeightTwo.PairCount
+public import HeightTwo.StepLemma
+public import HeightTwo.DoubleLemma
+public import HeightTwo.ModelClassification
+public import HeightTwo.Rows
+public import HeightTwo.Stability
+public import HeightTwo.Extraction
+public import HeightTwo.ExpSum
+public import HeightTwo.Equidist
+public import HeightTwo.Twisted
+public import HeightTwo.Divergent
+public import HeightTwo.RoughClass
+public import HeightTwo.Totient
+public import HeightTwo.Rational
+public import HeightTwo.Uniform
+public import HeightTwo.Pairs
+public import HeightTwo.Identification

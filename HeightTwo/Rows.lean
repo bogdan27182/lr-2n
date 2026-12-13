@@ -1,10 +1,14 @@
-import HeightTwo.ModelClassification
+module
+
+public import HeightTwo.ModelClassification
 
 /-!
 # Lemma 2.1 (rows): adding a speed costs at most `4/n` of strict measure
 
 The paper proves the sharper constant `2/n`; the weaker bound suffices here.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

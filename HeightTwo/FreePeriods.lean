@@ -1,6 +1,10 @@
-import HeightTwo.Rational
+module
+
+public import HeightTwo.Rational
 
 /-! Physical free denominators on lower bands approaching two, in one unit class. -/
+
+@[expose] public section
 
 namespace HeightTwo
 

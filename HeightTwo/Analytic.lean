@@ -1,4 +1,6 @@
-import HeightTwo.Replacement
+module
+
+public import HeightTwo.Replacement
 
 /-!
 # The two analytic estimates of Section 8
@@ -8,6 +10,8 @@ import HeightTwo.Replacement
 * `card_xset_ge`: the number of admissible `x` for a hole `d` with
   `100 (n - d) ≥ n` is at least `c n / f(d)` for large `n`.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -39,7 +43,7 @@ lemma fphi_eq_prod {d : ℕ} (hd : d ≠ 0) :
 lemma fphi_sq_le {d : ℕ} (hd : d ≠ 0) :
     fphi d ^ 2 ≤ ∏ p ∈ d.primeFactors, (1 + 6 / (p : ℝ)) := by
   rw [fphi_eq_prod hd, ← prod_pow]
-  apply prod_le_prod
+  apply prod_le_prod₀
   · intro p _; positivity
   · intro p hp
     have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).two_le
@@ -58,8 +62,7 @@ lemma card_multiples_le (X m : ℕ) (hm : 0 < m) :
           · intro d hd
             obtain ⟨hd1, k, rfl⟩ := mem_filter.1 hd
             rw [mem_Icc] at hd1
-            simp only [Finset.coe_Icc, Set.mem_Icc, Finset.mem_coe, mem_Icc,
-              Nat.mul_div_cancel_left _ hm]
+            simp only [Finset.coe_Icc, Set.mem_Icc, Nat.mul_div_cancel_left _ hm]
             refine ⟨?_, ?_⟩
             · rcases Nat.eq_zero_or_pos k with rfl | hk
               · simp at hd1
@@ -154,7 +157,7 @@ lemma sum_fphi_sq_le (X : ℕ) : ∑ d ∈ Icc 1 X, fphi d ^ 2 ≤ Real.exp 6 * 
         gcongr
         calc ∏ p ∈ P, (1 + 6 / (p : ℝ) ^ 2)
             ≤ ∏ p ∈ P, Real.exp (6 / (p : ℝ) ^ 2) := by
-              apply prod_le_prod
+              apply prod_le_prod₀
               · intro p _; positivity
               · intro p _; linarith [Real.add_one_le_exp (6 / (p : ℝ) ^ 2)]
           _ = Real.exp (∑ p ∈ P, 6 / (p : ℝ) ^ 2) := (Real.exp_sum _ _).symm
@@ -222,7 +225,7 @@ lemma card_avoid (s : Finset ℕ) : ∀ J : Finset ℕ,
 
 /-- Lower bound from inclusion–exclusion when every count is within `1` of
 `M / ∏ t`. -/
-lemma card_avoid_ge (s J : Finset ℕ) (M : ℝ) (hs : ∀ p ∈ s, 0 < p)
+lemma card_avoid_ge (s J : Finset ℕ) (M : ℝ) (_hs : ∀ p ∈ s, 0 < p)
     (happrox : ∀ t ∈ s.powerset,
       |((J.filter (fun x => ∀ p ∈ t, p ∣ x)).card : ℝ) - M / ∏ p ∈ t, (p : ℝ)| ≤ 1) :
     M * ∏ p ∈ s, (1 - 1 / (p : ℝ)) - 2 ^ s.card ≤
@@ -348,10 +351,10 @@ lemma sixteen_pow_le {d : ℕ} (hd : d ≠ 0) : 16 ^ d.primeFactors.card ≤ 16 
     calc 16 ^ (S.filter (fun p => ¬ p < 16)).card
         = ∏ _p ∈ S.filter (fun p => ¬ p < 16), 16 := by rw [prod_const]
       _ ≤ ∏ p ∈ S.filter (fun p => ¬ p < 16), p := by
-          apply prod_le_prod'
+          apply prod_le_prod
           intro p hp; have := (mem_filter.1 hp).2; omega
       _ ≤ ∏ p ∈ S, p := by
-          apply prod_le_prod_of_subset_of_one_le' (filter_subset _ _)
+          apply prod_le_prod_of_subset_of_one_le (filter_subset _ _)
           intro p hp _; exact (Nat.prime_of_mem_primeFactors hp).one_lt.le
   have hprod : ∏ p ∈ S, p ≤ d := Nat.le_of_dvd (Nat.pos_of_ne_zero hd) (Nat.prod_primeFactors_dvd d)
   calc 16 ^ S.card = 16 ^ (S.filter (fun p => p < 16)).card *
@@ -380,7 +383,7 @@ lemma fphi_pos {d : ℕ} (hd : d ≠ 0) : 0 < fphi d := by
 
 lemma fphi_le_two_pow {d : ℕ} (hd : d ≠ 0) : fphi d ≤ 2 ^ d.primeFactors.card := by
   rw [fphi_eq_prod hd, ← prod_const]
-  apply prod_le_prod
+  apply prod_le_prod₀
   · intro p hp
     have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (Nat.prime_of_mem_primeFactors hp).two_le
     have : (0 : ℝ) < p - 1 := by linarith
@@ -408,7 +411,7 @@ lemma inv_fphi_le_prod {d : ℕ} (hd : d ≠ 0) {s : Finset ℕ} (hs : s ⊆ d.p
       linarith
   rw [hinv, ← prod_sdiff hs]
   have h1 : ∏ p ∈ d.primeFactors \ s, (1 - 1 / (p : ℝ)) ≤ 1 :=
-    prod_le_one (fun p hp => (hfac p (mem_sdiff.1 hp).1).1)
+    prod_le_one₀ (fun p hp => (hfac p (mem_sdiff.1 hp).1).1)
       (fun p hp => (hfac p (mem_sdiff.1 hp).1).2)
   have h2 : 0 ≤ ∏ p ∈ s, (1 - 1 / (p : ℝ)) := prod_nonneg (fun p hp => (hfac p (hs hp)).1)
   nlinarith

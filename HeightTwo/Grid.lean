@@ -1,8 +1,12 @@
-import HeightTwo.Replacement
+module
+
+public import HeightTwo.Replacement
 
 /-!
 # The grid attached to a hole (Section 8): classification of blockers
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -10,7 +14,7 @@ open Finset
 open scoped Classical
 
 /-- Bounds on `q = 2x + d` for admissible `x`. -/
-lemma q_bounds {n d x : ℕ} (hx : x ∈ xset n d) (hd1 : 1 ≤ d) (hdn : d ≤ n - 1) :
+lemma q_bounds {n d x : ℕ} (hx : x ∈ xset n d) (hd1 : 1 ≤ d) (_hdn : d ≤ n - 1) :
     2 * n < 2 * x + d ∧ 2 * x + d < 3 * n ∧ n < x ∧ 10 * x < 11 * n := by
   obtain ⟨h1, h2, -, -, -⟩ := xset_facts hx
   omega
@@ -290,7 +294,7 @@ lemma blocker_exists {g n : ℕ} (hg : g = 1 ∨ g = 2) (hn : 3 ≤ n) {V : Fins
 admissible `x` is blocked by a silent extra or by an extra offered to a
 child, and each speed blocks at most `18` values of `x`. -/
 lemma card_xset_le {g n : ℕ} (hg : g = 1 ∨ g = 2) (hn : 3 ≤ n)
-    {V : Finset ℕ} (hV : V.card = n - 1) (hpos : ∀ v ∈ V, 0 < v ∧ 3 * v ≤ 7 * n)
+    {V : Finset ℕ} (_hV : V.card = n - 1) (hpos : ∀ v ∈ V, 0 < v ∧ 3 * v ≤ 7 * n)
     (hno : ∀ t : ℝ, ¬ IsLonelyTime n V t)
     {d : ℕ} (hd : d ∈ holes g n V) :
     (xset n d).card ≤ 18 * ((silent g n V).card + 2 * (children g n V d).card) := by

@@ -1,4 +1,6 @@
-import HeightTwo.Assembly
+module
+
+public import HeightTwo.Assembly
 
 /-!
 # The main theorem from the stability and replacement theorems
@@ -9,6 +11,8 @@ import HeightTwo.Assembly
 * `StabilityStatement`: Theorem 1.2 of the paper.
 * `main_of_stability : StabilityStatement → MainStatement` (Section 9).
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -121,7 +125,7 @@ lemma strictMeasure_eq_zero {n : ℕ} {V : Finset ℕ} (h : ∀ t : ℝ, ¬ IsLo
     strictMeasure n V = 0 := by
   have hempty : {t : ℝ | t ∈ Set.Ico (0 : ℝ) 1 ∧ ∀ v ∈ V, 1 / (n : ℝ) < dnear ((v : ℝ) * t)} = ∅ := by
     ext t
-    simp only [Set.mem_setOf_eq, Set.mem_empty_iff_false, iff_false, not_and]
+    simp only [Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false, not_and]
     intro _ hv
     exact h t (fun v hvV => (hv v hvV).le)
   unfold strictMeasure; rw [hempty]; simp

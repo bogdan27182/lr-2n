@@ -1,8 +1,12 @@
-import HeightTwo.PairCount
+module
+
+public import HeightTwo.PairCount
 
 /-!
 # The second grid lemma of Section 7: `U r ≥ 1` or `U (r + b) = 2`
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -17,7 +21,7 @@ set_option maxHeartbeats 4000000 in
 /-- The good grid of the second grid lemma. -/
 lemma step_good {m : ℕ} {U : ZMod m → ℝ} {n q h : ℕ} {bm rm : ZMod m} {x₁ X₀ ε γ : ℝ}
     (hn : 3 ≤ n) (hq1 : n < q) (hq2 : (q : ℝ) ≤ (1 + ε) * n) (hh1 : x₁ * n < h) (hhq : h < q)
-    (hX₀ : (X₀ : ℝ) * n ≤ q - h) (hX₀1 : X₀ ≤ 1) (hε : 0 ≤ ε) (hγ : 0 ≤ γ)
+    (hX₀ : (X₀ : ℝ) * n ≤ q - h) (hX₀1 : X₀ ≤ 1) (_hε : 0 ≤ ε) (hγ : 0 ≤ γ)
     (hεγ : (1 + γ) * (1 + ε) ≤ 1 + X₀ / 10)
     (hqb : (q : ZMod m) = bm) (hhr : (h : ZMod m) = rm)
     (hUb : U bm ≤ 1) (hUr : U rm ≤ x₁) (hUrb : U (rm + bm) ≤ x₁ + 1)
@@ -70,8 +74,8 @@ lemma step_good {m : ℕ} {U : ZMod m → ℝ} {n q h : ℕ} {bm rm : ZMod m} {x
         have h1 : (v : ℤ) - h < 2 * q := by
           have : v < 2 * q := by omega
           have : h ≥ 0 := Nat.zero_le h
-          push_cast; omega
-        have h2 : -(q : ℤ) < (v : ℤ) - h := by push_cast; omega
+          omega
+        have h2 : -(q : ℤ) < (v : ℤ) - h := by omega
         rcases le_or_gt k 0 with hk0 | hk0
         · left
           have : (q : ℤ) * k ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) hk0

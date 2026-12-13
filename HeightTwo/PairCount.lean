@@ -1,8 +1,12 @@
-import HeightTwo.Classification
+module
+
+public import HeightTwo.Classification
 
 /-!
 # Counting coprime pairs in boxes with congruence conditions
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 

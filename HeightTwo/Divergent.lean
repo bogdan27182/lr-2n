@@ -1,9 +1,13 @@
-import HeightTwo.Equidist
-import HeightTwo.Twisted
+module
+
+public import HeightTwo.Equidist
+public import HeightTwo.Twisted
 
 /-!
 # Lemma 5.1 (divergent frequencies), finitary and uniform in `V`
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -138,7 +142,7 @@ lemma card_rough_band {τ : ℝ} (hτ0 : 0 < τ) (hτ : τ ≤ 1 / 100) (P n : �
   have hA : (2 - 3 * τ) * n - 1 < (A : ℝ) := Nat.sub_one_lt_floor _
   have hρ0 := (rho_pos P).le
   have hρ1 : rho P ≤ 1 := by
-    apply prod_le_one
+    apply prod_le_one₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       rw [sub_nonneg, div_le_one (by linarith)]; linarith
@@ -315,7 +319,7 @@ theorem divergent_small : ∀ ε : ℝ, 0 < ε → ∃ (K : ℕ) (X : ℝ), 0 < 
     rw [div_le_iff₀ hε] at h; linarith
   -- the divergence hypothesis
   have hdθ : X ≤ n * dnear θ := by
-    have := hdiv 1 le_rfl (by nlinarith [Nat.one_le_iff_ne_zero.2 (primorial_pos P).ne'])
+    have := hdiv 1 le_rfl (Nat.mul_pos (primorial_pos P) hL1)
     simpa using this
   have hdθpos : 0 < dnear θ := by
     by_contra hc; push Not at hc
@@ -345,14 +349,14 @@ theorem divergent_small : ∀ ε : ℝ, 0 < ε → ∃ (K : ℕ) (X : ℝ), 0 < 
     rw [hadef]; push_cast; have := Nat.floor_le (show 0 ≤ 3 * τ * (n : ℝ) by positivity); linarith
   have hb_ge : (2 - 6 * τ) * n - 1 ≤ (b : ℝ) := by
     have := Nat.sub_one_lt_floor ((2 - 6 * τ) * (n : ℝ)); linarith
-  have hb_le : (b : ℝ) ≤ (2 - 6 * τ) * n := Nat.floor_le (by nlinarith)
+  have hb_le : (b : ℝ) ≤ (2 - 6 * τ) * n := Nat.floor_le (by nlinarith only [hτ1, hn0])
   have hb2n : b ≤ 2 * n := by
-    have : (b : ℝ) ≤ 2 * n := by nlinarith
+    have : (b : ℝ) ≤ 2 * n := by nlinarith only [hb_le, hτ0, hn0]
     exact_mod_cast this
   have hab : a ≤ b := by
     rw [hadef]; apply Nat.le_floor
     have := Nat.floor_le (show 0 ≤ 3 * τ * (n : ℝ) by positivity)
-    push_cast; nlinarith
+    push_cast; nlinarith only [this, hτ1, hnr]
   have hqfacts : ∀ q ∈ Q, q ≤ 2 * n ∧ 2 * n - q < a ∧ b + (2 * n - q) < q ∧
       ((2 * n - q : ℕ) : ℝ) ≤ 3 * τ * n := by
     intro q hq
@@ -377,7 +381,7 @@ theorem divergent_small : ∀ ε : ℝ, 0 < ε → ∃ (K : ℕ) (X : ℝ), 0 < 
   -- per-denominator bound
   have hG : ‖∑ h ∈ Ioc a b, eC (-((h : ℝ) * θ))‖ ≤ n / (2 * X) := by
     refine le_trans (norm_sum_Ioc_eC_le hdθpos a b) ?_
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]; nlinarith
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]; linarith only [hdθ]
   have hper : ∀ q ∈ Q, ‖T + eC (-((q : ℝ) * θ)) * T'‖ ≤
       (∑ h ∈ range q, |(Nfree V q h : ℝ) - 1|) + (6 * τ * n + n / (2 * X)) := by
     intro q hq
@@ -412,7 +416,7 @@ theorem divergent_small : ∀ ε : ℝ, 0 < ε → ∃ (K : ℕ) (X : ℝ), 0 < 
       rw [hα] at hdpos ⊢
       rw [div_le_div_iff₀ (by positivity) (by positivity)]
       have : 0 ≤ ((primorial P : ℕ) : ℝ) ^ 2 := by positivity
-      nlinarith)
+      nlinarith only [this, hd])
   -- the algebra
   set Qc : ℝ := (Q.card : ℝ)
   set Rc : ℝ := (R.card : ℝ)
@@ -425,12 +429,12 @@ theorem divergent_small : ∀ ε : ℝ, 0 < ε → ∃ (K : ℕ) (X : ℝ), 0 < 
     have hE : 4 * (((primorial P : ℕ) : ℝ) ^ 2 * n / (2 * X)) ≤ η₁ / 8 * (rho P * (47 * τ / 16)) * n := by
       rw [show 4 * (((primorial P : ℕ) : ℝ) ^ 2 * n / (2 * X)) = 2 * ((primorial P : ℕ) : ℝ) ^ 2 * n / X by ring,
         div_le_iff₀ hX0]
-      nlinarith
+      nlinarith only [hXW, hn0]
     have h1 : η₁ / 4 * Rc ≤ η₁ / 4 * (rho P * (47 * τ / 16) * n) + η₁ / 8 * (rho P * (47 * τ / 16)) * n := by
       have : η₁ / 4 * Rc ≤ η₁ / 4 * (rho P * (47 * τ / 16) * n + 1 + (primorial P : ℕ)) :=
         mul_le_mul_of_nonneg_left hRc (by positivity)
-      nlinarith
-    rw [h64]; nlinarith
+      nlinarith only [this, hnW, hη₁]
+    rw [h64]; linarith only [hQc, hE, h1]
   have hRHS : L1 + Qc * (6 * τ * n + n / (2 * X)) ≤ 4 * c₀ * (rho P * (47 * τ / 16)) * n ^ 2 := by
     have hRc2 : Rc ≤ 2 * (rho P * (47 * τ / 16)) * n := by linarith
     have h1 : Qc * (6 * τ * n + n / (2 * X)) ≤ 2 * (rho P * (47 * τ / 16)) * n * (6 * τ * n + n / (2 * X)) :=
@@ -438,7 +442,7 @@ theorem divergent_small : ∀ ε : ℝ, 0 < ε → ∃ (K : ℕ) (X : ℝ), 0 < 
     have h2 : 2 * (rho P * (47 * τ / 16)) * n * (6 * τ * n + n / (2 * X)) =
         (rho P * (47 * τ / 16)) * n ^ 2 * (12 * τ + 1 / X) := by field_simp; ring
     have h3 : L1 ≤ (rho P * (47 * τ / 16)) * n ^ 2 * (3 * τ + 8 / P) + 3 * β * n ^ 2 := by
-      have := hL1sum; nlinarith
+      linarith only [hL1sum]
     have h4 : 3 * β * n ^ 2 = (rho P * (47 * τ / 16)) * n ^ 2 * c₀ := by rw [hβdef]; ring
     have h5 : (rho P * (47 * τ / 16)) * n ^ 2 * (3 * τ + 8 / P) + (rho P * (47 * τ / 16)) * n ^ 2 * c₀ +
         (rho P * (47 * τ / 16)) * n ^ 2 * (12 * τ + 1 / X) =
@@ -446,7 +450,7 @@ theorem divergent_small : ∀ ε : ℝ, 0 < ε → ∃ (K : ℕ) (X : ℝ), 0 < 
     have h6 : (rho P * (47 * τ / 16)) * n ^ 2 * (15 * τ + 8 / P + c₀ + 1 / X) ≤
         (rho P * (47 * τ / 16)) * n ^ 2 * (4 * c₀) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    nlinarith
+    linarith only [h1, h2, h3, h4, h5, h6]
   have hmain : 2 * lam * m * (η₁ / 2 * (rho P * (47 * τ / 16)) * n) ≤
       4 * c₀ * (rho P * (47 * τ / 16)) * n ^ 2 := by
     have hlm : 0 ≤ 2 * lam * m := by positivity

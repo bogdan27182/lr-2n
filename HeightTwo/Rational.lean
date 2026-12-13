@@ -1,4 +1,6 @@
-import HeightTwo.RoughClass
+module
+
+public import HeightTwo.RoughClass
 
 /-!
 # The vanishing lemma at rational frequencies with large totient (absolute modulus)
@@ -6,6 +8,8 @@ import HeightTwo.RoughClass
 If `θ = a/k + φ` with `gcd(a, k) = 1`, `φ(k) > 1/η` (`η` the constant of Proposition 3.1)
 and `|φ| ≤ X/n`, then `|Σ_{v ∈ V} e(vθ)| ≤ ε n` for sets of small strict measure.
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -150,7 +154,7 @@ theorem rational_small : ∀ ε : ℝ, 0 < ε → ∀ X : ℝ, 0 < X → ∀ K :
   have hW1 : (1 : ℝ) ≤ (primorial P : ℕ) := by exact_mod_cast primorial_pos P
   have hρ : 0 < rho P := rho_pos P
   have hρ1 : rho P ≤ 1 := by
-    apply prod_le_one
+    apply prod_le_one₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       rw [sub_nonneg, div_le_one (by linarith)]; linarith
@@ -247,13 +251,15 @@ theorem rational_small : ∀ ε : ℝ, 0 < ε → ∀ X : ℝ, 0 < X → ∀ K :
     have h1 := hmiss n hnN₁ V hV hcard (lt_of_lt_of_le hmeas (min_le_left _ _))
     have h2 : ((Miss τ P n V).card : ℝ) ≤ Q.card := by
       exact_mod_cast card_le_card (miss_subset_freeQ hτ1 (by omega) hV)
-    nlinarith
+    linarith only [h1, h2]
   have hL1sum := hrefl n hnN₂ V hV hcard (lt_of_lt_of_le hmeas (min_le_right _ _))
   -- the band length
-  have hAB : ⌊(2 - 3 * τ) * (n : ℝ)⌋₊ ≤ ⌊(2 - τ / 16) * (n : ℝ)⌋₊ := Nat.floor_mono (by nlinarith)
+  have hAB : ⌊(2 - 3 * τ) * (n : ℝ)⌋₊ ≤ ⌊(2 - τ / 16) * (n : ℝ)⌋₊ :=
+    Nat.floor_mono (by nlinarith only [hτ0, hn0])
   have hBA : ((⌊(2 - τ / 16) * (n : ℝ)⌋₊ : ℕ) : ℝ) - (⌊(2 - 3 * τ) * (n : ℝ)⌋₊ : ℕ) ≤
       47 * τ / 16 * n + 1 := by
-    have hB : ((⌊(2 - τ / 16) * (n : ℝ)⌋₊ : ℕ) : ℝ) ≤ (2 - τ / 16) * n := Nat.floor_le (by nlinarith)
+    have hB : ((⌊(2 - τ / 16) * (n : ℝ)⌋₊ : ℕ) : ℝ) ≤ (2 - τ / 16) * n :=
+      Nat.floor_le (by nlinarith only [hτ1, hn0])
     have hA := Nat.sub_one_lt_floor ((2 - 3 * τ) * (n : ℝ))
     linarith
   -- the window
@@ -263,14 +269,14 @@ theorem rational_small : ∀ ε : ℝ, 0 < ε → ∀ X : ℝ, 0 < X → ∀ K :
     rw [hwadef]; push_cast; have := Nat.floor_le (show 0 ≤ 3 * τ * (n : ℝ) by positivity); linarith
   have hb_ge : (2 - 6 * τ) * n - 1 ≤ (wb : ℝ) := by
     have := Nat.sub_one_lt_floor ((2 - 6 * τ) * (n : ℝ)); linarith
-  have hb_le : (wb : ℝ) ≤ (2 - 6 * τ) * n := Nat.floor_le (by nlinarith)
+  have hb_le : (wb : ℝ) ≤ (2 - 6 * τ) * n := Nat.floor_le (by nlinarith only [hτ1, hn0])
   have hb2n : wb ≤ 2 * n := by
-    have : (wb : ℝ) ≤ 2 * n := by nlinarith
+    have : (wb : ℝ) ≤ 2 * n := by nlinarith only [hb_le, hτ0, hn0]
     exact_mod_cast this
   have hab : wa ≤ wb := by
     rw [hwadef]; apply Nat.le_floor
     have := Nat.floor_le (show 0 ≤ 3 * τ * (n : ℝ) by positivity)
-    push_cast; nlinarith
+    push_cast; nlinarith only [this, hτ1, hnr]
   have hqfacts : ∀ q ∈ Q, q ≤ 2 * n ∧ 2 * n - q < wa ∧ wb + (2 * n - q) < q ∧
       ((2 * n - q : ℕ) : ℝ) ≤ 3 * τ * n ∧ |(q : ℝ) - 2 * n| ≤ 3 * τ * n := by
     intro q hq
@@ -304,7 +310,7 @@ theorem rational_small : ∀ ε : ℝ, 0 < ε → ∀ X : ℝ, 0 < X → ∀ K :
     rw [div_le_iff₀ (by positivity)]
     have := mul_le_mul_of_nonneg_left hdθ (show (0 : ℝ) ≤ 2 * K₁ by positivity)
     have e : 2 * (K₁ : ℝ) * (1 / (2 * K₁)) = 1 := by field_simp
-    nlinarith
+    linarith only [this, e]
   have hper : ∀ q ∈ Q, ‖T + eC (-((q : ℝ) * θ)) * T'‖ ≤
       (∑ h ∈ range q, |(Nfree V q h : ℝ) - 1|) + (6 * τ * n + K₁) := by
     intro q hq
@@ -343,7 +349,7 @@ theorem rational_small : ∀ ε : ℝ, 0 < ε → ∀ X : ℝ, 0 < X → ∀ K :
         rw [le_div_iff₀ (by positivity)]
         have h' : Real.pi * (τ * X * K₁) ≤ 4 * (τ * X * K₁) :=
           mul_le_mul_of_nonneg_right Real.pi_le_four (by positivity)
-        nlinarith [h', hτX]
+        linarith only [h', hτX]
       have h7 : ‖eC (-((q : ℝ) * φ')) - eC (-(2 * (n : ℝ) * φ'))‖ ≤ 1 / (2 * K₁) := by
         have := mul_le_mul_of_nonneg_left h4 (show (0 : ℝ) ≤ 2 * Real.pi by positivity)
         rw [h5] at this
@@ -404,15 +410,15 @@ theorem rational_small : ∀ ε : ℝ, 0 < ε → ∀ X : ℝ, 0 < X → ∀ K :
         (etaFree - g) * (rho P * (47 * τ / 16) * n) + 1 := by
       have : rho P * (etaFree - g) ≤ 1 := by
         have : etaFree - g ≤ 1 := by linarith
-        nlinarith
-      nlinarith
+        exact (mul_le_of_le_one_left hηg hρ1).trans this
+      linarith only [this]
     linarith
   have hQglow : g / 2 * (rho P * (47 * τ / 16)) * n ≤ Qg.card := by
     have hk' : ((primorial P : ℕ) : ℝ) * k ≤ ((primorial P : ℕ) : ℝ) * K₁ :=
       mul_le_mul_of_nonneg_left hkK₁r (by positivity)
     have e : etaFree * (rho P * (47 * τ / 16)) * n - (etaFree - g) * (rho P * (47 * τ / 16) * n) =
         g * (rho P * (47 * τ / 16)) * n := by ring
-    nlinarith
+    linarith only [hQc, hRbad, hRbad', hQg, hnWK, hk', e]
   have hRHS : (∑ q ∈ Q, ∑ h ∈ range q, |(Nfree V q h : ℝ) - 1|) + Q.card * (6 * τ * n + K₁) ≤
       4 * c₀ * (rho P * (47 * τ / 16)) * n ^ 2 := by
     have hRc2 : (R.card : ℝ) ≤ 2 * (rho P * (47 * τ / 16)) * n := by linarith
@@ -423,15 +429,15 @@ theorem rational_small : ∀ ε : ℝ, 0 < ε → ∀ X : ℝ, 0 < X → ∀ K :
       have : 2 * (rho P * (47 * τ / 16)) * n * K₁ ≤ (rho P * (47 * τ / 16)) * n * (c₀ * n) := by
         have := mul_le_mul_of_nonneg_left hnc (show (0 : ℝ) ≤ rho P * (47 * τ / 16) * n by positivity)
         linarith
-      nlinarith
+      linarith only [this]
     have h3 : (∑ q ∈ Q, ∑ h ∈ range q, |(Nfree V q h : ℝ) - 1|) ≤
         (rho P * (47 * τ / 16)) * n ^ 2 * (3 * τ + 8 / P) + 3 * β * n ^ 2 := by
-      have := hL1sum; nlinarith
+      linarith only [hL1sum]
     have h4 : 3 * β * n ^ 2 = (rho P * (47 * τ / 16)) * n ^ 2 * c₀ := by rw [hβdef]; ring
     have h6 : (rho P * (47 * τ / 16)) * n ^ 2 * (15 * τ + 8 / P + 2 * c₀) ≤
         (rho P * (47 * τ / 16)) * n ^ 2 * (4 * c₀) :=
       mul_le_mul_of_nonneg_left (by linarith) (by positivity)
-    nlinarith
+    linarith only [h1, h2, h3, h4, h6]
   have hmain : m / (2 * K₁) * (g / 2 * (rho P * (47 * τ / 16)) * n) ≤
       4 * c₀ * (rho P * (47 * τ / 16)) * n ^ 2 := by
     have h1 : m / (2 * K₁) * (g / 2 * (rho P * (47 * τ / 16)) * n) ≤ m / (2 * K₁) * Qg.card :=

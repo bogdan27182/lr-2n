@@ -1,8 +1,12 @@
-import HeightTwo.ExpSum
+module
+
+public import HeightTwo.ExpSum
 
 /-!
 # Equidistribution tools for Lemma 5.1: progressions, rough numbers, arc counting
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -132,7 +136,7 @@ lemma eqd_pair_bound (R : Finset ℕ) (θ : ℝ) {E K : ℝ} (hE0 : 0 ≤ E)
     ‖∑ t ∈ R, eC (((j : ℝ) - j') * ((t : ℝ) * θ))‖ ≤
       (if j = j' then (R.card : ℝ) else 0) + E := by
   rcases lt_trichotomy j j' with h | h | h
-  · rw [if_neg h.ne, zero_add]
+  · rw [ite_eq_right h.ne, zero_add]
     have hk := hE (j' - j) (by omega)
       (by rw [Nat.cast_sub h.le]; linarith [Nat.cast_nonneg (α := ℝ) j])
     have e : ∑ t ∈ R, eC (((j : ℝ) - j') * ((t : ℝ) * θ)) =
@@ -141,10 +145,10 @@ lemma eqd_pair_bound (R : Finset ℕ) (θ : ℝ) {E K : ℝ} (hE0 : 0 ≤ E)
       rw [conj_eC, Nat.cast_sub h.le]; congr 1; ring
     rw [e, Complex.norm_conj]; exact hk
   · subst h
-    rw [if_pos rfl, sub_self]
+    rw [ite_eq_left rfl, sub_self]
     simp only [zero_mul, eC_zero, sum_const, nsmul_eq_mul, mul_one, Complex.norm_natCast]
     linarith
-  · rw [if_neg h.ne', zero_add]
+  · rw [ite_eq_right h.ne', zero_add]
     have hk := hE (j - j') (by omega)
       (by rw [Nat.cast_sub h.le]; linarith [Nat.cast_nonneg (α := ℝ) j'])
     rw [Nat.cast_sub h.le] at hk
@@ -225,7 +229,7 @@ lemma arc_count (R : Finset ℕ) (θ y₀ : ℝ) {lam : ℝ} (hlam : 0 < lam) (h
           exact eqd_pair_bound R θ hE0 hE j j' hjx hj'x
       _ = ∑ j ∈ range L, ((R.card : ℝ) + L * E) := by
           apply sum_congr rfl; intro j hj
-          rw [sum_add_distrib, sum_ite_eq, if_pos hj, sum_const, card_range, nsmul_eq_mul]
+          rw [sum_add_distrib, sum_ite_eq, ite_eq_left hj, sum_const, card_range, nsmul_eq_mul]
       _ = L * R.card + L ^ 2 * E := by
           rw [sum_const, card_range, nsmul_eq_mul]; ring
   have hlowsum : (arc.card : ℝ) * (L ^ 2 / 4) ≤ ∑ t ∈ R, ‖S t‖ ^ 2 := by

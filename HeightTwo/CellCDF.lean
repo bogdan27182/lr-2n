@@ -1,7 +1,11 @@
-import HeightTwo.Extraction
+module
+
+public import HeightTwo.Extraction
 
 /-! Real cumulative functions for the rational cell limits. Counts in one residue
 class are multiplied by the modulus so that a full class has limiting slope one. -/
+
+@[expose] public section
 
 namespace HeightTwo
 open Finset Filter Topology

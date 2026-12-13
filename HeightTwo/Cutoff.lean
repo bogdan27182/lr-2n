@@ -1,6 +1,10 @@
-import Mathlib
+module
+
+public import Mathlib
 
 /-! # Identifying the cumulative profile from reflected interval inequalities -/
+
+@[expose] public section
 
 namespace HeightTwo
 

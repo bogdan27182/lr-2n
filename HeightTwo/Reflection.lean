@@ -1,8 +1,12 @@
-import HeightTwo.Step3
+module
+
+public import HeightTwo.Step3
 
 /-!
 # Lemma 4.1: the reflection count at free denominators below `2n`
 -/
+
+@[expose] public section
 
 namespace HeightTwo
 
@@ -118,7 +122,7 @@ theorem empty_sites {τ : ℝ} (hτ0 : 0 < τ) (hτ : τ ≤ 1 / 100) {P : ℕ} 
   have hn0 : (0 : ℝ) < n := by linarith
   have hρ0 := (rho_pos P).le
   have hρ1 : rho P ≤ 1 := by
-    apply prod_le_one
+    apply prod_le_one₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       rw [sub_nonneg, div_le_one (by linarith)]; linarith
@@ -294,7 +298,7 @@ lemma abs_sub_one_nat (N : ℕ) : |(N : ℝ) - 1| = ((N : ℝ) - 1) + 2 * (if N 
   rcases Nat.eq_zero_or_pos N with h | h
   · subst h; simp; norm_num
   · have h1 : (1 : ℝ) ≤ N := by exact_mod_cast h
-    rw [if_neg (by omega), abs_of_nonneg (by linarith)]
+    rw [ite_eq_right (by omega), abs_of_nonneg (by linarith)]
     ring
 
 set_option maxHeartbeats 4000000 in
@@ -360,7 +364,7 @@ theorem reflection_L1 {τ : ℝ} (hτ0 : 0 < τ) (hτ : τ ≤ 1 / 100) {P : ℕ
     have := mul_le_mul_of_nonneg_left hBA hρ0
     linarith [h2.2]
   have hρ1 : rho P ≤ 1 := by
-    apply prod_le_one
+    apply prod_le_one₀
     · intro p hp
       have h2 : (2 : ℝ) ≤ p := by exact_mod_cast (mem_filter.1 hp).2.two_le
       rw [sub_nonneg, div_le_one (by linarith)]; linarith
